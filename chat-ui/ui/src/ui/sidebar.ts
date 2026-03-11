@@ -1,5 +1,5 @@
 /**
- * OneClaw sidebar component.
+ * SmallCrab sidebar component.
  * Replaces the upstream 13-tab navigation with a compact chat sidebar.
  */
 import { html } from "lit";
@@ -7,7 +7,7 @@ import { nothing } from "lit";
 import { repeat } from "lit/directives/repeat.js";
 import { t } from "./i18n.ts";
 import { icons } from "./icons.ts";
-import oneClawLogo from "../assets/openclaw-favicon.svg";
+import smallcrabLogo from "../assets/openclaw-favicon.svg";
 
 export type SidebarProps = {
   connected: boolean;
@@ -42,7 +42,7 @@ function startInlineRename(
 ) {
   const input = document.createElement("input");
   input.type = "text";
-  input.className = "oneclaw-sidebar__session-edit";
+  input.className = "smallcrab-sidebar__session-edit";
   input.value = currentLabel;
   let saved = false;
   const save = () => {
@@ -98,10 +98,10 @@ export function renderSidebar(props: SidebarProps) {
     : t("sidebar.updateReady");
 
   return html`
-    <aside class="oneclaw-sidebar">
-      <div class="oneclaw-sidebar__brand">
+    <aside class="smallcrab-sidebar">
+      <div class="smallcrab-sidebar__brand">
         <button
-          class="oneclaw-sidebar__collapse"
+          class="smallcrab-sidebar__collapse"
           type="button"
           @click=${props.onToggleSidebar}
           title=${t("sidebar.collapse")}
@@ -111,11 +111,11 @@ export function renderSidebar(props: SidebarProps) {
         </button>
       </div>
 
-      <nav class="oneclaw-sidebar__nav">
+      <nav class="smallcrab-sidebar__nav">
         <!-- Prominent New Chat Button -->
         <div style="padding: 12px 14px 16px;">
           <button
-            class="oneclaw-sidebar__new-chat-btn"
+            class="smallcrab-sidebar__new-chat-btn"
             @click=${props.onNewChat}
           >
             ${icons.messagePlus} ${t("sidebar.newChat")}
@@ -123,12 +123,12 @@ export function renderSidebar(props: SidebarProps) {
         </div>
 
         <!-- 会话列表标题行 -->
-        <div class="oneclaw-sidebar__session-header">
-          <span class="oneclaw-sidebar__section-title">${t("sidebar.agent")}</span>
+        <div class="smallcrab-sidebar__session-header">
+          <span class="smallcrab-sidebar__section-title">${t("sidebar.agent")}</span>
         </div>
 
         <!-- 会话列表 -->
-        <div class="oneclaw-sidebar__session-list">
+        <div class="smallcrab-sidebar__session-list">
           ${repeat(
             props.sessionOptions,
             (s) => s.key,
@@ -136,20 +136,20 @@ export function renderSidebar(props: SidebarProps) {
               const isActive = s.key === props.currentSessionKey;
               return html`
                 <div
-                  class="oneclaw-sidebar__session-item ${isActive ? "active" : ""}"
+                  class="smallcrab-sidebar__session-item ${isActive ? "active" : ""}"
                   @click=${() => props.onSelectSession(s.key)}
                 >
                   <span
-                    class="oneclaw-sidebar__session-name"
+                    class="smallcrab-sidebar__session-name"
                     title=${s.label}
                   >${s.label}</span>
                   <button
-                    class="oneclaw-sidebar__session-action"
+                    class="smallcrab-sidebar__session-action"
                     type="button"
                     @click=${(e: Event) => {
                       e.stopPropagation();
-                      const item = (e.currentTarget as HTMLElement).closest(".oneclaw-sidebar__session-item")!;
-                      const span = item.querySelector(".oneclaw-sidebar__session-name") as HTMLSpanElement;
+                      const item = (e.currentTarget as HTMLElement).closest(".smallcrab-sidebar__session-item")!;
+                      const span = item.querySelector(".smallcrab-sidebar__session-name") as HTMLSpanElement;
                       startInlineRename(span, s.key, s.label, props.onRenameSession);
                     }}
                     title=${t("sidebar.rename")}
@@ -158,7 +158,7 @@ export function renderSidebar(props: SidebarProps) {
                     ${icons.edit}
                   </button>
                   <button
-                    class="oneclaw-sidebar__session-action"
+                    class="smallcrab-sidebar__session-action"
                     type="button"
                     @click=${(e: Event) => {
                       e.stopPropagation();
@@ -176,11 +176,11 @@ export function renderSidebar(props: SidebarProps) {
         </div>
       </nav>
 
-      <div class="oneclaw-sidebar__footer">
+      <div class="smallcrab-sidebar__footer">
         ${showUpdateAction
           ? html`
               <button
-                class="oneclaw-sidebar__item oneclaw-sidebar__item--update ${props.updateStatus === "downloading"
+                class="smallcrab-sidebar__item smallcrab-sidebar__item--update ${props.updateStatus === "downloading"
                   ? "is-loading"
                   : ""}"
                 type="button"
@@ -188,65 +188,65 @@ export function renderSidebar(props: SidebarProps) {
                 title=${props.updateVersion ? `${updateLabel} (${props.updateVersion})` : updateLabel}
                 ?disabled=${props.updateStatus === "downloading"}
               >
-                <span class="oneclaw-sidebar__icon">
+                <span class="smallcrab-sidebar__icon">
                   ${props.updateStatus === "downloading" ? icons.loader : icons.zap}
                 </span>
-                <span class="oneclaw-sidebar__label">${updateLabel}</span>
+                <span class="smallcrab-sidebar__label">${updateLabel}</span>
                 ${props.updateShowBadge
-                  ? html`<span class="oneclaw-sidebar__update-dot" aria-hidden="true"></span>`
+                  ? html`<span class="smallcrab-sidebar__update-dot" aria-hidden="true"></span>`
                   : nothing}
               </button>
             `
           : nothing}
         <button
-          class="oneclaw-sidebar__item oneclaw-sidebar__item--settings ${props.settingsActive
+          class="smallcrab-sidebar__item smallcrab-sidebar__item--settings ${props.settingsActive
             ? "active"
             : ""}"
           type="button"
           @click=${props.onOpenSettings}
           title=${t("sidebar.settings")}
         >
-          <span class="oneclaw-sidebar__icon">${icons.settings}</span>
-          <span class="oneclaw-sidebar__label">${t("sidebar.settings")}</span>
+          <span class="smallcrab-sidebar__icon">${icons.settings}</span>
+          <span class="smallcrab-sidebar__label">${t("sidebar.settings")}</span>
         </button>
 
         <button
-          class="oneclaw-sidebar__item ${props.skillsActive ? "active" : ""}"
+          class="smallcrab-sidebar__item ${props.skillsActive ? "active" : ""}"
           type="button"
           @click=${props.onOpenSkillStore}
           title=${t("sidebar.skillStore")}
         >
-          <span class="oneclaw-sidebar__icon">${icons.puzzle}</span>
-          <span class="oneclaw-sidebar__label">${t("sidebar.skillStore")}</span>
+          <span class="smallcrab-sidebar__icon">${icons.puzzle}</span>
+          <span class="smallcrab-sidebar__label">${t("sidebar.skillStore")}</span>
         </button>
 
         <button
-          class="oneclaw-sidebar__item"
+          class="smallcrab-sidebar__item"
           type="button"
           @click=${props.onOpenDocs}
           title=${t("sidebar.docs")}
         >
-          <span class="oneclaw-sidebar__icon">${icons.book}</span>
-          <span class="oneclaw-sidebar__label">${t("sidebar.docs")}</span>
+          <span class="smallcrab-sidebar__icon">${icons.book}</span>
+          <span class="smallcrab-sidebar__label">${t("sidebar.docs")}</span>
         </button>
 
         <button
-          class="oneclaw-sidebar__item"
+          class="smallcrab-sidebar__item"
           type="button"
           @click=${props.onOpenWebUI}
           title=${t("sidebar.fullUI")}
         >
-          <span class="oneclaw-sidebar__icon">${icons.externalLink}</span>
-          <span class="oneclaw-sidebar__label">${t("sidebar.fullUI")}</span>
+          <span class="smallcrab-sidebar__icon">${icons.externalLink}</span>
+          <span class="smallcrab-sidebar__label">${t("sidebar.fullUI")}</span>
         </button>
 
-        <div class="oneclaw-sidebar__status-row">
-          <div class="oneclaw-sidebar__status">
+        <div class="smallcrab-sidebar__status-row">
+          <div class="smallcrab-sidebar__status">
             <span class="statusDot ${statusClass}"></span>
-            <span class="oneclaw-sidebar__status-text">${statusText}</span>
+            <span class="smallcrab-sidebar__status-text">${statusText}</span>
           </div>
           <button
-            class="oneclaw-sidebar__refresh"
+            class="smallcrab-sidebar__refresh"
             type="button"
             ?disabled=${props.refreshDisabled}
             @click=${props.onRefresh}

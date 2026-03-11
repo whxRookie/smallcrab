@@ -112,14 +112,14 @@ type SharePromptStore = {
   shownVersions: number[];
 };
 
-type OneClawUpdateState = {
+type SmallcrabUpdateState = {
   status: "hidden" | "available" | "downloading";
   version: string | null;
   percent: number | null;
   showBadge: boolean;
 };
 
-type OneClawPairingRequest = {
+type SmallcrabPairingRequest = {
   channel: string;
   code: string;
   id: string;
@@ -128,48 +128,48 @@ type OneClawPairingRequest = {
   lastSeenAt: string;
 };
 
-type OneClawPairingChannelState = {
+type SmallcrabPairingChannelState = {
   channel: string;
   pendingCount: number;
-  requests: OneClawPairingRequest[];
+  requests: SmallcrabPairingRequest[];
   updatedAt: number;
   lastAutoApprovedAt: number | null;
   lastAutoApprovedName: string | null;
 };
 
-type OneClawIpcResult = {
+type SmallcrabIpcResult = {
   success?: boolean;
   message?: string;
 };
 
-type OneClawPairingState = {
+type SmallcrabPairingState = {
   pendingCount: number;
-  requests: OneClawPairingRequest[];
+  requests: SmallcrabPairingRequest[];
   updatedAt: number;
-  channels: Record<string, OneClawPairingChannelState>;
+  channels: Record<string, SmallcrabPairingChannelState>;
 };
 
-type OneClawBridge = {
+type SmallcrabBridge = {
   onNavigate?: (cb: (payload: { view: "settings" }) => void) => (() => void) | void;
-  onUpdateState?: (cb: (payload: OneClawUpdateState) => void) => (() => void) | void;
-  getUpdateState?: () => Promise<OneClawUpdateState>;
+  onUpdateState?: (cb: (payload: SmallcrabUpdateState) => void) => (() => void) | void;
+  getUpdateState?: () => Promise<SmallcrabUpdateState>;
   onPairingState?: (
-    cb: (payload: OneClawPairingState) => void,
+    cb: (payload: SmallcrabPairingState) => void,
   ) => (() => void) | void;
-  getPairingState?: () => Promise<OneClawPairingState>;
+  getPairingState?: () => Promise<SmallcrabPairingState>;
   refreshPairingState?: () => void;
   settingsApproveFeishuPairing?: (
     params: { code: string; id?: string; name?: string },
-  ) => Promise<OneClawIpcResult>;
+  ) => Promise<SmallcrabIpcResult>;
   settingsRejectFeishuPairing?: (
     params: { code: string; id?: string; name?: string },
-  ) => Promise<OneClawIpcResult>;
+  ) => Promise<SmallcrabIpcResult>;
   settingsApproveWecomPairing?: (
     params: { code: string; id?: string; name?: string },
-  ) => Promise<OneClawIpcResult>;
+  ) => Promise<SmallcrabIpcResult>;
   settingsRejectWecomPairing?: (
     params: { code: string; id?: string; name?: string },
-  ) => Promise<OneClawIpcResult>;
+  ) => Promise<SmallcrabIpcResult>;
 };
 
 const SHARE_PROMPT_STORE_KEY = "openclaw.share.prompt.v1";
@@ -639,13 +639,13 @@ export class OpenClawApp extends LitElement {
   sharePromptSubtitle = t("sharePrompt.subtitle");
   sharePromptText = "";
   sharePromptVersion: number | null = null;
-  updateBannerState: OneClawUpdateState = {
+  updateBannerState: SmallcrabUpdateState = {
     status: "hidden",
     version: null,
     percent: null,
     showBadge: false,
   };
-  pairingState: OneClawPairingState = {
+  pairingState: SmallcrabPairingState = {
     pendingCount: 0,
     requests: [],
     updatedAt: Date.now(),
@@ -753,12 +753,12 @@ export class OpenClawApp extends LitElement {
   }
 
   // 统一读取 preload 暴露的 bridge，避免在多个方法里重复类型断言。
-  private getOneClawBridge(): OneClawBridge | undefined {
-    return (window as unknown as { oneclaw?: OneClawBridge }).oneclaw;
+  private getSmallcrabBridge(): SmallcrabBridge | undefined {
+    return (window as unknown as { smallcrab?: SmallcrabBridge }).smallcrab;
   }
 
   // 规范化更新状态 payload，保证渲染层只消费合法值。
-  private applyUpdateBannerState(payload: OneClawUpdateState | null | undefined) {
+  private applyUpdateBannerState(payload: SmallcrabUpdateState | null | undefined) {
     const nextStatus = payload?.status;
     if (nextStatus !== "hidden" && nextStatus !== "available" && nextStatus !== "downloading") {
       return;
@@ -776,9 +776,9 @@ export class OpenClawApp extends LitElement {
   }
 
   // 规范化渠道配对状态，避免渲染层处理空值或脏数据。
-  private applyPairingState(payload: OneClawPairingState | null | undefined) {
+  private applyPairingState(payload: SmallcrabPairingState | null | undefined) {
     const rawRequests = Array.isArray(payload?.requests) ? payload.requests : [];
-    const requests: OneClawPairingRequest[] = rawRequests
+    const requests: SmallcrabPairingRequest[] = rawRequests
       .map((item) => ({
         channel: String(item?.channel ?? "").trim().toLowerCase(),
         code: String(item?.code ?? "").trim(),
@@ -800,7 +800,7 @@ export class OpenClawApp extends LitElement {
     const channels = Object.fromEntries(
       Object.entries(rawChannels).map(([channel, item]) => {
         const channelRequests = Array.isArray(item?.requests) ? item.requests : [];
-        const normalizedRequests: OneClawPairingRequest[] = channelRequests
+        const normalizedRequests: SmallcrabPairingRequest[] = channelRequests
           .map((request) => ({
             channel,
             code: String(request?.code ?? "").trim(),
@@ -833,7 +833,7 @@ export class OpenClawApp extends LitElement {
           lastAutoApprovedName,
         }];
       })
-    ) as Record<string, OneClawPairingChannelState>;
+    ) as Record<string, SmallcrabPairingChannelState>;
 
     this.pairingState = {
       pendingCount: Math.max(pendingCount, requests.length),
@@ -848,7 +848,7 @@ export class OpenClawApp extends LitElement {
     if (this.updateStateCleanup) {
       return;
     }
-    const bridge = this.getOneClawBridge();
+    const bridge = this.getSmallcrabBridge();
     if (bridge?.onUpdateState) {
       const unsubscribe = bridge.onUpdateState((payload) => this.applyUpdateBannerState(payload));
       this.updateStateCleanup = typeof unsubscribe === "function" ? unsubscribe : null;
@@ -867,7 +867,7 @@ export class OpenClawApp extends LitElement {
     if (this.pairingStateCleanup) {
       return;
     }
-    const bridge = this.getOneClawBridge();
+    const bridge = this.getSmallcrabBridge();
     if (bridge?.onPairingState) {
       const unsubscribe = bridge.onPairingState((payload) => this.applyPairingState(payload));
       this.pairingStateCleanup = typeof unsubscribe === "function" ? unsubscribe : null;
@@ -882,7 +882,7 @@ export class OpenClawApp extends LitElement {
   }
 
   // 返回当前首条待审批请求，供快捷批准/拒绝入口复用。
-  private getFirstPendingPairing(): OneClawPairingRequest | null {
+  private getFirstPendingPairing(): SmallcrabPairingRequest | null {
     return this.pairingState.requests[0] ?? null;
   }
 
@@ -895,7 +895,7 @@ export class OpenClawApp extends LitElement {
     if (!target?.code) {
       return;
     }
-    const bridge = this.getOneClawBridge();
+    const bridge = this.getSmallcrabBridge();
     const approve = target.channel === "wecom"
       ? bridge?.settingsApproveWecomPairing
       : bridge?.settingsApproveFeishuPairing;
@@ -931,7 +931,7 @@ export class OpenClawApp extends LitElement {
     if (!target?.code) {
       return;
     }
-    const bridge = this.getOneClawBridge();
+    const bridge = this.getSmallcrabBridge();
     const reject = target.channel === "wecom"
       ? bridge?.settingsRejectWecomPairing
       : bridge?.settingsRejectFeishuPairing;
@@ -974,7 +974,7 @@ export class OpenClawApp extends LitElement {
     if (this.appNavigateCleanup) {
       return;
     }
-    const bridge = this.getOneClawBridge();
+    const bridge = this.getSmallcrabBridge();
     if (!bridge?.onNavigate) {
       return;
     }
@@ -986,7 +986,7 @@ export class OpenClawApp extends LitElement {
       this.settingsTabHint = this.pairingState.pendingCount > 0 ? "channels" : null;
       this.applySettings({
         ...this.settings,
-        oneclawView: "settings",
+        smallcrabView: "settings",
         navCollapsed: false,
       });
     });
@@ -1114,8 +1114,8 @@ export class OpenClawApp extends LitElement {
   // 从主进程拉取最新分享文案（主进程负责远端拉取与本地兜底）。
   private async fetchShareCopyPayload(): Promise<ShareCopyPayload | null> {
     const bridge = (window as unknown as {
-      oneclaw?: { settingsGetShareCopy?: () => Promise<unknown> };
-    }).oneclaw;
+      smallcrab?: { settingsGetShareCopy?: () => Promise<unknown> };
+    }).smallcrab;
     if (!bridge?.settingsGetShareCopy) {
       return null;
     }

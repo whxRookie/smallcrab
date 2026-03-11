@@ -1,6 +1,6 @@
-appId: com.oneclaw.app
-productName: OneClaw
-copyright: Copyright © 2025 OneClaw
+appId: com.smallcrab.app
+productName: SmallCrab
+copyright: Copyright © 2025 SmallCrab
 
 directories:
   output: out
@@ -25,7 +25,7 @@ mac:
   category: public.app-category.productivity
   # zip artifactName 含 arch + -mac 后缀，供 electron-updater findFile 按架构匹配
   # dmg.artifactName 会覆盖 DMG 的命名
-  artifactName: "OneClaw-${version}-${arch}-mac.${ext}"
+  artifactName: "SmallCrab-${version}-${arch}-mac.${ext}"
   # 签名身份由 CSC_NAME 环境变量指定（见 .env），避免把证书名写入仓库
   hardenedRuntime: true
   gatekeeperAssess: false
@@ -34,13 +34,13 @@ mac:
 # 自动更新：指向阿里云 CDN
 publish:
   provider: generic
-  url: https://oneclaw.cn/releases/
+  url: https://smallcrab.cn/releases/
 
 dmg:
   sign: false
   # 关闭 DMG 差分更新元数据，避免生成 .dmg.blockmap
   writeUpdateInfo: false
-  artifactName: "OneClaw-${version}-${arch}.${ext}"
+  artifactName: "SmallCrab-${version}-${arch}.${ext}"
 
 # --- Windows ---
 win:
@@ -55,4 +55,4 @@ nsis:
   runAfterFinish: true
   # 关闭 NSIS 差分包，避免生成 .exe.blockmap
   differentialPackage: false
-  artifactName: "OneClaw-Setup-${version}-${arch}.${ext}"
+  artifactName: "SmallCrab-Setup-${version}-${arch}.${ext}"

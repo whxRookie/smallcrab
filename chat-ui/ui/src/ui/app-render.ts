@@ -1,5 +1,5 @@
 /**
- * OneClaw custom app-render.ts
+ * SmallCrab custom app-render.ts
  * Replaces the upstream 13-tab dashboard with a minimal sidebar + chat layout.
  * Chat view and all chat functionality are preserved from upstream.
  */
@@ -31,7 +31,7 @@ import {
 
 declare global {
   interface Window {
-    oneclaw?: {
+    smallcrab?: {
       openSettings?: () => void;
       openWebUI?: () => void;
       openExternal?: (url: string) => unknown;
@@ -159,7 +159,7 @@ function handleSessionChange(state: AppViewState, nextSessionKey: string) {
   if (!nextSessionKey.trim()) {
     return;
   }
-  setOneClawView(state, "chat");
+  setSmallcrabView(state, "chat");
   applySessionKey(state, nextSessionKey, true);
 }
 
@@ -211,20 +211,20 @@ async function deleteSessionFromSidebar(state: AppViewState, key: string) {
   await loadSessions(s);
 }
 
-function setOneClawView(state: AppViewState, next: "chat" | "settings" | "skills") {
-  if ((state.settings.oneclawView ?? "chat") === next) {
+function setSmallcrabView(state: AppViewState, next: "chat" | "settings" | "skills") {
+  if ((state.settings.smallcrabView ?? "chat") === next) {
     return;
   }
   state.applySettings({
     ...state.settings,
-    oneclawView: next,
+    smallcrabView: next,
   });
 }
 
 // 打开内嵌设置页时可携带目标 tab 提示，减少用户二次定位成本。
 function openSettingsView(state: AppViewState, tabHint: "channels" | null = null) {
   state.settingsTabHint = tabHint;
-  setOneClawView(state, "settings");
+  setSmallcrabView(state, "settings");
 }
 
 // ── 技能页子标签 ──
@@ -252,12 +252,12 @@ let skillStoreDataLoaded = false;
 
 // 加载技能列表（初次或切换排序时调用）
 async function loadSkillStoreData(state: AppViewState, append = false) {
-  if (!window.oneclaw?.skillStoreList) return;
+  if (!window.smallcrab?.skillStoreList) return;
   skillStoreState.loading = true;
   skillStoreState.error = null;
   state.requestUpdate();
   try {
-    const result = await window.oneclaw.skillStoreList({
+    const result = await window.smallcrab.skillStoreList({
       sort: skillStoreState.sort,
       limit: 20,
       cursor: append ? skillStoreState.nextCursor : undefined,
@@ -284,7 +284,7 @@ async function loadSkillStoreData(state: AppViewState, append = false) {
 
 // 搜索技能
 async function searchSkillStore(state: AppViewState) {
-  if (!window.oneclaw?.skillStoreSearch) return;
+  if (!window.smallcrab?.skillStoreSearch) return;
   const q = skillStoreState.searchQuery.trim();
   if (!q) {
     skillStoreDataLoaded = false;
@@ -295,7 +295,7 @@ async function searchSkillStore(state: AppViewState) {
   skillStoreState.error = null;
   state.requestUpdate();
   try {
-    const result = await window.oneclaw.skillStoreSearch({ q, limit: 20 });
+    const result = await window.smallcrab.skillStoreSearch({ q, limit: 20 });
     if (result?.success && result.data) {
       skillStoreState.skills = Array.isArray(result.data.skills) ? result.data.skills : [];
       skillStoreState.nextCursor = null;
@@ -312,9 +312,9 @@ async function searchSkillStore(state: AppViewState) {
 
 // 刷新已安装列表
 async function refreshInstalledSlugs() {
-  if (!window.oneclaw?.skillStoreListInstalled) return;
+  if (!window.smallcrab?.skillStoreListInstalled) return;
   try {
-    const result = await window.oneclaw.skillStoreListInstalled();
+    const result = await window.smallcrab.skillStoreListInstalled();
     if (result?.success && Array.isArray(result.data)) {
       skillStoreState.installedSlugs = new Set(result.data);
     }
@@ -323,11 +323,11 @@ async function refreshInstalledSlugs() {
 
 // 安装技能
 async function installSkillFromStore(state: AppViewState, slug: string) {
-  if (!window.oneclaw?.skillStoreInstall) return;
+  if (!window.smallcrab?.skillStoreInstall) return;
   skillStoreState.installingSlugs.add(slug);
   state.requestUpdate();
   try {
-    const result = await window.oneclaw.skillStoreInstall({ slug });
+    const result = await window.smallcrab.skillStoreInstall({ slug });
     if (result?.success) {
       skillStoreState.installedSlugs.add(slug);
     }
@@ -338,11 +338,11 @@ async function installSkillFromStore(state: AppViewState, slug: string) {
 
 // 卸载技能
 async function uninstallSkillFromStore(state: AppViewState, slug: string) {
-  if (!window.oneclaw?.skillStoreUninstall) return;
+  if (!window.smallcrab?.skillStoreUninstall) return;
   skillStoreState.installingSlugs.add(slug);
   state.requestUpdate();
   try {
-    const result = await window.oneclaw.skillStoreUninstall({ slug });
+    const result = await window.smallcrab.skillStoreUninstall({ slug });
     if (result?.success) {
       skillStoreState.installedSlugs.delete(slug);
     }
@@ -353,11 +353,11 @@ async function uninstallSkillFromStore(state: AppViewState, slug: string) {
 
 // 从已安装页面卸载技能（调用 clawhub uninstall 后刷新技能列表）
 async function uninstallLocalSkill(state: AppViewState, slug: string) {
-  if (!window.oneclaw?.skillStoreUninstall) return;
+  if (!window.smallcrab?.skillStoreUninstall) return;
   state.skillsBusyKey = slug;
   state.requestUpdate();
   try {
-    await window.oneclaw.skillStoreUninstall({ slug });
+    await window.smallcrab.skillStoreUninstall({ slug });
     // 刷新已安装列表和商店已安装标记
     void loadSkills(state as unknown as SkillsState);
     await refreshInstalledSlugs();
@@ -535,7 +535,7 @@ function renderInstalledSkillsView(state: AppViewState) {
 // 打开技能管理视图（默认显示已安装技能）
 function openSkillsView(state: AppViewState, subTab: "installed" | "store" = "installed") {
   skillsSubTab = subTab;
-  setOneClawView(state, "skills");
+  setSmallcrabView(state, "skills");
   if (subTab === "installed") {
     void loadSkills(state as unknown as SkillsState);
   } else if (!skillStoreDataLoaded) {
@@ -548,7 +548,7 @@ function createNewSession(state: AppViewState) {
   const id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
   const newKey = `agent:main:${id}`;
   const label = t("chat.newSession");
-  setOneClawView(state, "chat");
+  setSmallcrabView(state, "chat");
   // 先把新会话插入本地列表，UI 立即可见正确的名称
   const sessions = state.sessionsResult?.sessions ?? [];
   state.sessionsResult = {
@@ -565,7 +565,7 @@ function confirmAndCreateNewSession(state: AppViewState) {
   if (!ok) {
     return;
   }
-  setOneClawView(state, "chat");
+  setSmallcrabView(state, "chat");
   return state.handleSendChat("/new", { restoreDraft: true });
 }
 
@@ -592,18 +592,18 @@ async function handleRefreshChat(state: AppViewState) {
 }
 
 async function handleOpenWebUI(state: AppViewState) {
-  if (window.oneclaw?.openWebUI) {
-    window.oneclaw.openWebUI();
-  } else if (window.oneclaw?.openExternal) {
+  if (window.smallcrab?.openWebUI) {
+    window.smallcrab.openWebUI();
+  } else if (window.smallcrab?.openExternal) {
     let port = 18789;
     try {
-      if (window.oneclaw.getGatewayPort) {
-        port = await window.oneclaw.getGatewayPort();
+      if (window.smallcrab.getGatewayPort) {
+        port = await window.smallcrab.getGatewayPort();
       }
     } catch { /* use default */ }
     const token = state.settings.token.trim();
     const query = token ? `?token=${encodeURIComponent(token)}` : "";
-    window.oneclaw.openExternal(`http://127.0.0.1:${port}/${query}`);
+    window.smallcrab.openExternal(`http://127.0.0.1:${port}/${query}`);
   }
 }
 
@@ -614,14 +614,14 @@ async function handleApplyUpdate(state: AppViewState) {
     return;
   }
   try {
-    await window.oneclaw?.downloadAndInstallUpdate?.();
+    await window.smallcrab?.downloadAndInstallUpdate?.();
   } catch {
     // ignore bridge failure; main process会记录日志并回退状态
   }
 }
 
 function ensureSettingsEmbedBridge(state: AppViewState) {
-  const bridgeKey = "__oneclawSettingsEmbedBridge";
+  const bridgeKey = "__smallcrabSettingsEmbedBridge";
   const w = window as unknown as {
     [bridgeKey]?: { state: AppViewState; bound: boolean };
   };
@@ -646,7 +646,7 @@ function ensureSettingsEmbedBridge(state: AppViewState) {
           payload?: { theme?: "system" | "light" | "dark"; showThinking?: boolean };
         }
       | undefined;
-    if (!data || data.source !== "oneclaw-settings-embed") {
+    if (!data || data.source !== "smallcrab-settings-embed") {
       return;
     }
 
@@ -654,7 +654,7 @@ function ensureSettingsEmbedBridge(state: AppViewState) {
       if (event.source && "postMessage" in event.source) {
         (event.source as Window).postMessage(
           {
-            source: "oneclaw-chat-ui",
+            source: "smallcrab-chat-ui",
             type: "appearance-init",
             payload: {
               theme: bridge.state.theme,
@@ -668,7 +668,7 @@ function ensureSettingsEmbedBridge(state: AppViewState) {
     }
 
     if (data.type === "navigate-back") {
-      setOneClawView(bridge.state, "chat");
+      setSmallcrabView(bridge.state, "chat");
       return;
     }
 
@@ -707,13 +707,13 @@ function resolveEmbeddedSettingsUrl(state: AppViewState) {
   return settingsUrl.toString();
 }
 
-function renderOneClawSettingsPage(state: AppViewState) {
+function renderSmallcrabSettingsPage(state: AppViewState) {
   ensureSettingsEmbedBridge(state);
   const settingsUrl = resolveEmbeddedSettingsUrl(state);
   return html`
-    <section class="oneclaw-settings-host">
+    <section class="smallcrab-settings-host">
       <iframe
-        class="oneclaw-settings-iframe"
+        class="smallcrab-settings-iframe"
         src=${settingsUrl}
         title=${t("settings.title")}
       ></iframe>
@@ -730,16 +730,16 @@ function renderPairingNotice(state: AppViewState) {
   const peerLabel = first?.name?.trim() || first?.id?.trim() || t("pairing.pendingUnknown");
   const channelLabel = state.getPendingPairingChannelLabel();
   return html`
-    <section class="oneclaw-pairing-notice">
-      <div class="oneclaw-pairing-notice__main">
-        <div class="oneclaw-pairing-notice__title">${t("pairing.pendingTitle").replace("{channel}", channelLabel)}</div>
-        <div class="oneclaw-pairing-notice__desc">
+    <section class="smallcrab-pairing-notice">
+      <div class="smallcrab-pairing-notice__main">
+        <div class="smallcrab-pairing-notice__title">${t("pairing.pendingTitle").replace("{channel}", channelLabel)}</div>
+        <div class="smallcrab-pairing-notice__desc">
           ${t("pairing.pendingDesc").replace("{name}", peerLabel)}
         </div>
       </div>
-      <div class="oneclaw-pairing-notice__actions">
+      <div class="smallcrab-pairing-notice__actions">
         <button
-          class="oneclaw-pairing-notice__icon-btn is-approve"
+          class="smallcrab-pairing-notice__icon-btn is-approve"
           type="button"
           ?disabled=${state.pairingApproving || state.pairingRejecting}
           title=${t("pairing.approveNow")}
@@ -749,7 +749,7 @@ function renderPairingNotice(state: AppViewState) {
           ${icons.check}
         </button>
         <button
-          class="oneclaw-pairing-notice__icon-btn is-reject"
+          class="smallcrab-pairing-notice__icon-btn is-reject"
           type="button"
           ?disabled=${state.pairingApproving || state.pairingRejecting}
           title=${t("pairing.rejectNow")}
@@ -772,14 +772,14 @@ export function renderApp(state: AppViewState) {
   const sidebarCollapsed = !state.onboarding && state.settings.navCollapsed;
   const currentSessionKey = state.sessionKey;
   const sessionOptions = resolveSessionOptions(state);
-  const oneclawView = state.settings.oneclawView ?? "chat";
-  const settingsActive = oneclawView === "settings";
-  const skillsActive = oneclawView === "skills";
+  const smallcrabView = state.settings.smallcrabView ?? "chat";
+  const settingsActive = smallcrabView === "settings";
+  const skillsActive = smallcrabView === "skills";
   const updateBannerState = state.updateBannerState;
 
   return html`
     <div
-      class="oneclaw-shell ${navigator.platform?.includes("Mac") ? "is-mac" : ""} ${chatFocus ? "oneclaw-shell--focus" : ""} ${sidebarCollapsed ? "oneclaw-shell--sidebar-collapsed" : ""} ${settingsActive ? "oneclaw-shell--fullpage" : ""}"
+      class="smallcrab-shell ${navigator.platform?.includes("Mac") ? "is-mac" : ""} ${chatFocus ? "smallcrab-shell--focus" : ""} ${sidebarCollapsed ? "smallcrab-shell--sidebar-collapsed" : ""} ${settingsActive ? "smallcrab-shell--fullpage" : ""}"
     >
       ${chatFocus || sidebarCollapsed
         ? nothing
@@ -816,27 +816,27 @@ export function renderApp(state: AppViewState) {
             onOpenSkillStore: () => openSkillsView(state),
             onOpenWebUI: () => void handleOpenWebUI(state),
             onOpenDocs: () => {
-              if (window.oneclaw?.openExternal) {
-                window.oneclaw.openExternal("https://oneclaw.cn/docs");
+              if (window.smallcrab?.openExternal) {
+                window.smallcrab.openExternal("https://smallcrab.cn/docs");
               } else {
-                window.open("https://oneclaw.cn/docs", "_blank");
+                window.open("https://smallcrab.cn/docs", "_blank");
               }
             },
             onApplyUpdate: () => void handleApplyUpdate(state),
           })}
 
-      <div class="oneclaw-main">
+      <div class="smallcrab-main">
         ${
           settingsActive
             ? html`<div style="position: absolute; top: 0; left: 0; right: 0; height: 44px; -webkit-app-region: drag;"></div>`
             : html`
-                <div class="oneclaw-titlebar">
+                <div class="smallcrab-titlebar">
                   ${
                     sidebarCollapsed && !chatFocus
                       ? html`
-                          <div class="oneclaw-floating-actions">
+                          <div class="smallcrab-floating-actions">
                             <button
-                              class="oneclaw-floating-btn"
+                              class="smallcrab-floating-btn"
                               type="button"
                               @click=${() => {
                                 state.applySettings({
@@ -850,7 +850,7 @@ export function renderApp(state: AppViewState) {
                               ${icons.panelLeft}
                             </button>
                             <button
-                              class="oneclaw-floating-btn"
+                              class="smallcrab-floating-btn"
                               type="button"
                               @click=${() => handleSessionChange(state, generateSessionKey())}
                               title=${t("sidebar.newChat")}
@@ -866,10 +866,10 @@ export function renderApp(state: AppViewState) {
               `
         }
 
-        <main class="oneclaw-content">
+        <main class="smallcrab-content">
           ${renderPairingNotice(state)}
           ${settingsActive
-            ? renderOneClawSettingsPage(state)
+            ? renderSmallcrabSettingsPage(state)
             : skillsActive
               ? html`
                   <div class="skills-scroll" @scroll=${(e: Event) => {

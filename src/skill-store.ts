@@ -13,7 +13,7 @@ import * as path from "path";
 import * as https from "https";
 import * as http from "http";
 import * as log from "./logger";
-import { readOneclawConfig, writeOneclawConfig } from "./oneclaw-config";
+import { readSmallcrabConfig, writeSmallcrabConfig } from "./smallcrab-config";
 
 const DEFAULT_REGISTRY = "https://clawhub.ai";
 const FETCH_TIMEOUT_MS = 15_000;
@@ -72,19 +72,19 @@ function writeLegacySkillStoreConfig(data: Record<string, any>): void {
 
 // ── Registry URL 公开接口（供 settings-ipc 使用） ──
 
-// 读取 registry URL（优先 oneclaw.config.json，兼容 legacy skill-store.json）
+// 读取 registry URL（优先 smallcrab.config.json，兼容 legacy skill-store.json）
 export function readSkillStoreRegistry(): string {
-  const oneclawConfig = readOneclawConfig();
-  if (oneclawConfig?.skillStore?.registryUrl) {
-    return oneclawConfig.skillStore.registryUrl;
+  const smallcrabConfig = readSmallcrabConfig();
+  if (smallcrabConfig?.skillStore?.registryUrl) {
+    return smallcrabConfig.skillStore.registryUrl;
   }
   const legacy = readLegacySkillStoreConfig();
   return typeof legacy?.registryUrl === "string" ? legacy.registryUrl : "";
 }
 
-// 写入 registry URL（写到 oneclaw.config.json + legacy 文件双写）
+// 写入 registry URL（写到 smallcrab.config.json + legacy 文件双写）
 export function writeSkillStoreRegistry(url: string): void {
-  const config = readOneclawConfig();
+  const config = readSmallcrabConfig();
   if (config) {
     if (url) {
       config.skillStore ??= {};
@@ -92,7 +92,7 @@ export function writeSkillStoreRegistry(url: string): void {
     } else {
       delete config.skillStore?.registryUrl;
     }
-    writeOneclawConfig(config);
+    writeSmallcrabConfig(config);
   }
   // legacy 文件双写保持兼容
   const legacyConfig = readLegacySkillStoreConfig();

@@ -37,7 +37,7 @@ test("Windows openclaw 补丁应为 exec spawn 注入 windowsHide", () => {
   const sandbox = loadPackageResourcesSandbox();
   assert.equal(typeof sandbox.patchWindowsOpenclawArtifacts, "function");
 
-  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "oneclaw-package-resources-"));
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "smallcrab-package-resources-"));
   const distDir = path.join(tmpRoot, "node_modules", "openclaw", "dist");
   fs.mkdirSync(distDir, { recursive: true });
   const execFile = path.join(distDir, "exec-abc.js");
@@ -73,7 +73,7 @@ test("Windows openclaw 补丁应为 exec spawn 注入 windowsHide", () => {
 
 test("Windows openclaw 补丁应允许已打过补丁的缓存依赖重复复用", () => {
   const sandbox = loadPackageResourcesSandbox();
-  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "oneclaw-package-resources-"));
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "smallcrab-package-resources-"));
   const distDir = path.join(tmpRoot, "node_modules", "openclaw", "dist");
   fs.mkdirSync(distDir, { recursive: true });
 
@@ -105,7 +105,7 @@ test("Windows openclaw 补丁应允许已打过补丁的缓存依赖重复复用
 // 白名单裁剪必须深入保留插件内部继续清垃圾，而不是把整个 extensions 目录豁免掉。
 test("pruneNodeModules 应按扩展白名单裁剪并清理保留插件内部垃圾", () => {
   const sandbox = loadPackageResourcesSandbox();
-  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "oneclaw-package-prune-"));
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "smallcrab-package-prune-"));
   const nmDir = path.join(tmpRoot, "node_modules");
   const feishuDir = path.join(nmDir, "openclaw", "extensions", "feishu");
 
@@ -148,7 +148,7 @@ test("verifyOutput 应要求基础扩展插件存在", () => {
       },
     }),
   });
-  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "oneclaw-package-verify-"));
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "smallcrab-package-verify-"));
   const targetBase = path.join(tmpRoot, "win32-x64");
 
   writeFixture(path.join(targetBase, "runtime", "node.exe"), "node\n");

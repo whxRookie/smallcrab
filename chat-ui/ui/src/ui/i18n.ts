@@ -1,5 +1,5 @@
 /**
- * Minimal i18n module for OneClaw Chat UI.
+ * Minimal i18n module for SmallCrab Chat UI.
  * ~25 string keys, Chinese / English.
  * Language detection: navigator.language or ?lang= URL param.
  */
@@ -9,10 +9,10 @@ export type Locale = "zh" | "en";
 const dict: Record<Locale, Record<string, string>> = {
   zh: {
     // App
-    "app.windowTitle": "OneClaw 一键安装OpenClaw",
+    "app.windowTitle": "SmallCrab 一键安装OpenClaw",
 
     // Sidebar
-    "sidebar.brand": "OneClaw",
+    "sidebar.brand": "SmallCrab",
     "sidebar.newChat": "新建对话",
     "sidebar.settings": "设置",
     "sidebar.docs": "教程文档",
@@ -85,7 +85,7 @@ const dict: Record<Locale, Record<string, string>> = {
     "skillStore.version": "版本",
     "skillStore.downloads": "下载量",
 
-    // OneClaw settings page
+    // SmallCrab settings page
     "settings.title": "设置",
     "settings.subtitle": "管理外观显示与聊天展示偏好",
     "settings.backToChat": "返回对话",
@@ -112,7 +112,7 @@ const dict: Record<Locale, Record<string, string>> = {
     "chat.attachmentPreview": "图片预览",
 
     // Share prompt
-    "sharePrompt.title": "分享 OneClaw 给朋友",
+    "sharePrompt.title": "分享 SmallCrab 给朋友",
     "sharePrompt.subtitle": "复制下面这段文案分享给你的朋友或群聊，作者会非常感谢你哟😘",
     "sharePrompt.copy": "复制文案",
     "sharePrompt.copied": "已复制",
@@ -139,10 +139,10 @@ const dict: Record<Locale, Record<string, string>> = {
   },
   en: {
     // App
-    "app.windowTitle": "OneClaw - One-click installer for OpenClaw",
+    "app.windowTitle": "SmallCrab - One-click installer for OpenClaw",
 
     // Sidebar
-    "sidebar.brand": "OneClaw",
+    "sidebar.brand": "SmallCrab",
     "sidebar.newChat": "New Chat",
     "sidebar.settings": "Settings",
     "sidebar.docs": "Docs",
@@ -215,7 +215,7 @@ const dict: Record<Locale, Record<string, string>> = {
     "skillStore.version": "Version",
     "skillStore.downloads": "Downloads",
 
-    // OneClaw settings page
+    // SmallCrab settings page
     "settings.title": "Settings",
     "settings.subtitle": "Manage appearance and chat display preferences",
     "settings.backToChat": "Back to chat",
@@ -243,7 +243,7 @@ const dict: Record<Locale, Record<string, string>> = {
     "chat.attachmentPreview": "Attachment preview",
 
     // Share prompt
-    "sharePrompt.title": "Share OneClaw with friends",
+    "sharePrompt.title": "Share SmallCrab with friends",
     "sharePrompt.subtitle":
       "Copy this text and share it with your friends or group chats. The creator will really appreciate it 😘",
     "sharePrompt.copy": "Copy text",

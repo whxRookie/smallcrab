@@ -5729,7 +5729,7 @@ img.chat-avatar {
 }
 
 /* ============================================
-   OneClaw custom layout CSS
+   SmallCrab custom layout CSS
    Sidebar + Chat two-column layout
    ============================================ */
 
@@ -5775,19 +5775,19 @@ img.chat-avatar {
   border-color: var(--accent-hover) !important;
 }
 
-.oneclaw-shell {
+.smallcrab-shell {
   display: flex;
   height: 100vh;
   width: 100vw;
   overflow: hidden;
 }
 
-.oneclaw-shell--sidebar-collapsed .oneclaw-main,
-.oneclaw-shell--focus .oneclaw-main {
+.smallcrab-shell--sidebar-collapsed .smallcrab-main,
+.smallcrab-shell--focus .smallcrab-main {
   width: 100vw;
 }
 
-.oneclaw-main {
+.smallcrab-main {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -5798,21 +5798,21 @@ img.chat-avatar {
   background: var(--bg);
 }
 
-.oneclaw-content {
+.smallcrab-content {
   flex: 1;
   overflow: hidden;
   display: flex;
   flex-direction: column;
 }
 
-.oneclaw-content>.card.chat {
+.smallcrab-content>.card.chat {
   flex: 1;
   border-radius: 0;
   border: none;
   margin: 0;
 }
 
-.oneclaw-sidebar {
+.smallcrab-sidebar {
   width: var(--sidebar-width);
   flex-shrink: 0;
   display: flex;
@@ -5824,7 +5824,7 @@ img.chat-avatar {
   -webkit-app-region: drag;
 }
 
-.oneclaw-sidebar__brand {
+.smallcrab-sidebar__brand {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -5834,14 +5834,14 @@ img.chat-avatar {
   -webkit-app-region: drag;
 }
 
-.oneclaw-sidebar__brand-main {
+.smallcrab-sidebar__brand-main {
   min-width: 0;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.oneclaw-sidebar__logo {
+.smallcrab-sidebar__logo {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -5849,13 +5849,13 @@ img.chat-avatar {
   height: 28px;
 }
 
-.oneclaw-sidebar__logo img {
+.smallcrab-sidebar__logo img {
   width: 28px;
   height: 28px;
   object-fit: contain;
 }
 
-.oneclaw-sidebar__title {
+.smallcrab-sidebar__title {
   font-size: 15px;
   font-weight: 600;
   white-space: nowrap;
@@ -5863,7 +5863,7 @@ img.chat-avatar {
   text-overflow: ellipsis;
 }
 
-.oneclaw-sidebar__collapse {
+.smallcrab-sidebar__collapse {
   width: 32px;
   height: 32px;
   border: none;
@@ -5878,12 +5878,12 @@ img.chat-avatar {
   -webkit-app-region: no-drag;
 }
 
-.oneclaw-sidebar__collapse:hover {
+.smallcrab-sidebar__collapse:hover {
   background: var(--bg-hover);
   color: var(--text);
 }
 
-.oneclaw-sidebar__new-chat-btn {
+.smallcrab-sidebar__new-chat-btn {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -5901,12 +5901,12 @@ img.chat-avatar {
   -webkit-app-region: no-drag;
 }
 
-.oneclaw-sidebar__new-chat-btn:hover {
+.smallcrab-sidebar__new-chat-btn:hover {
   border-color: var(--accent);
   color: var(--accent);
 }
 
-.oneclaw-sidebar__new-chat-btn svg {
+.smallcrab-sidebar__new-chat-btn svg {
   width: 16px;
   height: 16px;
   stroke: currentColor;
@@ -5917,7 +5917,7 @@ img.chat-avatar {
   flex-shrink: 0;
 }
 
-.oneclaw-sidebar__collapse svg {
+.smallcrab-sidebar__collapse svg {
   width: 18px;
   height: 18px;
   stroke: currentColor;
@@ -5927,7 +5927,7 @@ img.chat-avatar {
   stroke-linejoin: round;
 }
 
-.oneclaw-sidebar__nav {
+.smallcrab-sidebar__nav {
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -5937,21 +5937,21 @@ img.chat-avatar {
   -webkit-app-region: no-drag;
 }
 
-.oneclaw-sidebar__section-title {
+.smallcrab-sidebar__section-title {
   font-size: 11px;
   color: var(--muted);
   letter-spacing: 0.05em;
 }
 
 /* 会话列表标题行：标题 + 新建按钮 */
-.oneclaw-sidebar__session-header {
+.smallcrab-sidebar__session-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 6px 10px 2px;
 }
 
-.oneclaw-sidebar__session-add {
+.smallcrab-sidebar__session-add {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -5966,7 +5966,7 @@ img.chat-avatar {
   transition: background 0.1s, color 0.1s;
 }
 
-.oneclaw-sidebar__session-add svg {
+.smallcrab-sidebar__session-add svg {
   width: 14px;
   height: 14px;
   stroke: currentColor;
@@ -5976,13 +5976,13 @@ img.chat-avatar {
   stroke-linejoin: round;
 }
 
-.oneclaw-sidebar__session-add:hover {
+.smallcrab-sidebar__session-add:hover {
   background: var(--bg-hover);
   color: var(--text);
 }
 
 /* 会话列表容器 */
-.oneclaw-sidebar__session-list {
+.smallcrab-sidebar__session-list {
   display: flex;
   flex-direction: column;
   gap: 1px;
@@ -5994,7 +5994,7 @@ img.chat-avatar {
 
 /* 单个会话项 */
 /* 会话项：统一圆角 + 宽松内边距 */
-.oneclaw-sidebar__session-item {
+.smallcrab-sidebar__session-item {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -6008,19 +6008,19 @@ img.chat-avatar {
   -webkit-app-region: no-drag;
 }
 
-.oneclaw-sidebar__session-item:hover {
+.smallcrab-sidebar__session-item:hover {
   background: var(--bg-hover);
   color: var(--text);
 }
 
 /* 选中态：微妙的背景色 */
-.oneclaw-sidebar__session-item.active {
+.smallcrab-sidebar__session-item.active {
   color: var(--text-strong);
   background: var(--bg-hover);
 }
 
 /* 会话名称：溢出省略 */
-.oneclaw-sidebar__session-name {
+.smallcrab-sidebar__session-name {
   flex: 1;
   white-space: nowrap;
   overflow: hidden;
@@ -6030,7 +6030,7 @@ img.chat-avatar {
 }
 
 /* 行内编辑输入框 */
-.oneclaw-sidebar__session-edit {
+.smallcrab-sidebar__session-edit {
   flex: 1;
   min-width: 0;
   border: 1px solid var(--accent);
@@ -6044,7 +6044,7 @@ img.chat-avatar {
 }
 
 /* 操作按钮（编辑、删除）：默认隐藏，hover 时显示 */
-.oneclaw-sidebar__session-action {
+.smallcrab-sidebar__session-action {
   display: none;
   align-items: center;
   justify-content: center;
@@ -6059,7 +6059,7 @@ img.chat-avatar {
   flex-shrink: 0;
 }
 
-.oneclaw-sidebar__session-action svg {
+.smallcrab-sidebar__session-action svg {
   width: 12px;
   height: 12px;
   stroke: currentColor;
@@ -6069,17 +6069,17 @@ img.chat-avatar {
   stroke-linejoin: round;
 }
 
-.oneclaw-sidebar__session-item:hover .oneclaw-sidebar__session-action {
+.smallcrab-sidebar__session-item:hover .smallcrab-sidebar__session-action {
   display: flex;
 }
 
-.oneclaw-sidebar__session-action:hover {
+.smallcrab-sidebar__session-action:hover {
   background: var(--bg-hover);
   color: var(--text);
 }
 
 /* 侧栏底部导航项：统一圆角 + 宽松内边距 */
-.oneclaw-sidebar__item {
+.smallcrab-sidebar__item {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -6096,16 +6096,16 @@ img.chat-avatar {
   -webkit-app-region: no-drag;
 }
 
-.oneclaw-sidebar__item:hover {
+.smallcrab-sidebar__item:hover {
   background: var(--bg-hover);
   color: var(--text);
 }
 
-.oneclaw-sidebar__item:active {
+.smallcrab-sidebar__item:active {
   background: var(--bg-active, var(--bg-hover));
 }
 
-.oneclaw-sidebar__icon {
+.smallcrab-sidebar__icon {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -6113,7 +6113,7 @@ img.chat-avatar {
   height: 18px;
 }
 
-.oneclaw-sidebar__icon svg {
+.smallcrab-sidebar__icon svg {
   width: 16px;
   height: 16px;
   stroke: currentColor;
@@ -6123,42 +6123,42 @@ img.chat-avatar {
   stroke-linejoin: round;
 }
 
-.oneclaw-sidebar__label {
+.smallcrab-sidebar__label {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.oneclaw-sidebar__item--settings {
+.smallcrab-sidebar__item--settings {
   width: 100%;
 }
 
-.oneclaw-sidebar__item--update {
+.smallcrab-sidebar__item--update {
   width: 100%;
   position: relative;
   color: var(--accent);
   background: var(--accent-subtle);
 }
 
-.oneclaw-sidebar__item--update:hover:not(:disabled) {
+.smallcrab-sidebar__item--update:hover:not(:disabled) {
   color: var(--accent);
   background: rgba(192, 57, 43, 0.2);
 }
 
-.oneclaw-sidebar__item--update .oneclaw-sidebar__label {
+.smallcrab-sidebar__item--update .smallcrab-sidebar__label {
   font-weight: 600;
 }
 
-.oneclaw-sidebar__item--update:disabled {
+.smallcrab-sidebar__item--update:disabled {
   cursor: default;
   opacity: 0.78;
 }
 
-.oneclaw-sidebar__item--update.is-loading .oneclaw-sidebar__icon svg {
+.smallcrab-sidebar__item--update.is-loading .smallcrab-sidebar__icon svg {
   animation: spin 1s linear infinite;
 }
 
-.oneclaw-sidebar__update-dot {
+.smallcrab-sidebar__update-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -6169,16 +6169,16 @@ img.chat-avatar {
 }
 
 /* 选中态：灰色背景，无彩色 */
-.oneclaw-sidebar__item.active {
+.smallcrab-sidebar__item.active {
   color: var(--text-strong);
   background: var(--bg-hover);
 }
 
-.oneclaw-sidebar__item.active .oneclaw-sidebar__icon {
+.smallcrab-sidebar__item.active .smallcrab-sidebar__icon {
   color: var(--text-strong);
 }
 
-.oneclaw-sidebar__footer {
+.smallcrab-sidebar__footer {
   padding: 8px 12px 10px;
   border-top: 1px solid var(--border);
   -webkit-app-region: no-drag;
@@ -6187,7 +6187,7 @@ img.chat-avatar {
   gap: 6px;
 }
 
-.oneclaw-sidebar__status-row {
+.smallcrab-sidebar__status-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -6195,7 +6195,7 @@ img.chat-avatar {
   padding: 0 10px;
 }
 
-.oneclaw-sidebar__status {
+.smallcrab-sidebar__status {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -6203,11 +6203,11 @@ img.chat-avatar {
   color: var(--muted);
 }
 
-.oneclaw-sidebar__status-text {
+.smallcrab-sidebar__status-text {
   white-space: nowrap;
 }
 
-.oneclaw-sidebar__refresh {
+.smallcrab-sidebar__refresh {
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -6224,17 +6224,17 @@ img.chat-avatar {
   transition: background 0.1s, color 0.1s;
 }
 
-.oneclaw-sidebar__refresh:hover {
+.smallcrab-sidebar__refresh:hover {
   background: var(--bg-hover);
   color: var(--text);
 }
 
-.oneclaw-sidebar__refresh:disabled {
+.smallcrab-sidebar__refresh:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-.oneclaw-sidebar__refresh svg {
+.smallcrab-sidebar__refresh svg {
   width: 14px;
   height: 14px;
   stroke: currentColor;
@@ -6257,7 +6257,7 @@ img.chat-avatar {
   background: #22c55e;
 }
 
-.oneclaw-titlebar {
+.smallcrab-titlebar {
   height: 44px;
   position: absolute;
   top: 0;
@@ -6269,7 +6269,7 @@ img.chat-avatar {
   align-items: center;
 }
 
-.oneclaw-floating-actions {
+.smallcrab-floating-actions {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -6280,11 +6280,11 @@ img.chat-avatar {
 }
 
 /* macOS 红绿灯右侧对齐 */
-.is-mac .oneclaw-floating-actions {
+.is-mac .smallcrab-floating-actions {
   margin-left: 90px;
 }
 
-.oneclaw-floating-btn {
+.smallcrab-floating-btn {
   width: 32px;
   height: 32px;
   border: none;
@@ -6298,12 +6298,12 @@ img.chat-avatar {
   transition: background var(--duration-fast) ease, color var(--duration-fast) ease;
 }
 
-.oneclaw-floating-btn:hover {
+.smallcrab-floating-btn:hover {
   color: var(--text);
   background: var(--bg-hover);
 }
 
-.oneclaw-floating-btn svg {
+.smallcrab-floating-btn svg {
   width: 18px;
   height: 18px;
   stroke: currentColor;
@@ -6329,13 +6329,13 @@ img.chat-avatar {
   display: none !important;
 }
 
-.oneclaw-content .chat {
+.smallcrab-content .chat {
   flex: 1;
   display: flex;
   flex-direction: column;
 }
 
-.oneclaw-settings-host {
+.smallcrab-settings-host {
   width: 100%;
   flex: 1;
   min-height: 0;
@@ -6343,7 +6343,7 @@ img.chat-avatar {
   flex-direction: column;
 }
 
-.oneclaw-settings-iframe {
+.smallcrab-settings-iframe {
   width: 100%;
   flex: 1;
   min-height: 0;
@@ -6361,18 +6361,18 @@ img.chat-avatar {
     --sidebar-width: 178px;
   }
 
-  .oneclaw-sidebar__title {
+  .smallcrab-sidebar__title {
     font-size: 14px;
   }
 
-  .oneclaw-sidebar__item {
+  .smallcrab-sidebar__item {
     padding: 7px 10px;
     font-size: 12px;
   }
 }
 
 /* 聊天渠道待审批提示卡：把隐式设置步骤前置到聊天主流程。 */
-.oneclaw-pairing-notice {
+.smallcrab-pairing-notice {
   position: fixed;
   top: 16px;
   right: 16px;
@@ -6389,20 +6389,20 @@ img.chat-avatar {
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.05);
 }
 
-.oneclaw-pairing-notice__main {
+.smallcrab-pairing-notice__main {
   min-width: 0;
   display: grid;
   gap: 4px;
 }
 
-.oneclaw-pairing-notice__title {
+.smallcrab-pairing-notice__title {
   font-size: 15px;
   line-height: 1.4;
   color: #111827;
   font-weight: 600;
 }
 
-.oneclaw-pairing-notice__desc {
+.smallcrab-pairing-notice__desc {
   font-size: 13px;
   line-height: 1.5;
   color: #4b5563;
@@ -6412,7 +6412,7 @@ img.chat-avatar {
   overflow: hidden;
 }
 
-.oneclaw-pairing-notice__actions {
+.smallcrab-pairing-notice__actions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -6420,7 +6420,7 @@ img.chat-avatar {
   margin-top: 4px;
 }
 
-.oneclaw-pairing-notice__icon-btn {
+.smallcrab-pairing-notice__icon-btn {
   width: 32px;
   height: 32px;
   border: 1px solid #e5e7eb;
@@ -6435,7 +6435,7 @@ img.chat-avatar {
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.oneclaw-pairing-notice__icon-btn svg {
+.smallcrab-pairing-notice__icon-btn svg {
   width: 16px;
   height: 16px;
   stroke: currentColor;
@@ -6445,37 +6445,37 @@ img.chat-avatar {
   stroke-linejoin: round;
 }
 
-.oneclaw-pairing-notice__icon-btn:hover:not(:disabled) {
+.smallcrab-pairing-notice__icon-btn:hover:not(:disabled) {
   background: #f9fafb;
   border-color: #d1d5db;
   color: #374151;
 }
 
-.oneclaw-pairing-notice__icon-btn:active:not(:disabled) {
+.smallcrab-pairing-notice__icon-btn:active:not(:disabled) {
   background: #f3f4f6;
   transform: translateY(1px);
 }
 
-.oneclaw-pairing-notice__icon-btn:disabled {
+.smallcrab-pairing-notice__icon-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
   background: #f9fafb;
 }
 
-.oneclaw-pairing-notice__icon-btn.is-approve:hover:not(:disabled) {
+.smallcrab-pairing-notice__icon-btn.is-approve:hover:not(:disabled) {
   color: #16a34a;
   border-color: #86efac;
   background: #f0fdf4;
 }
 
-.oneclaw-pairing-notice__icon-btn.is-reject:hover:not(:disabled) {
+.smallcrab-pairing-notice__icon-btn.is-reject:hover:not(:disabled) {
   color: #dc2626;
   border-color: #fca5a5;
   background: #fef2f2;
 }
 
 @media (max-width: 720px) {
-  .oneclaw-pairing-notice {
+  .smallcrab-pairing-notice {
     top: 12px;
     right: 12px;
     width: calc(100vw - 24px);
@@ -6884,10 +6884,10 @@ img.chat-avatar {
   flex-shrink: 0;
 }
 
-/* --- OneClaw Visual Polish Overrides --- */
+/* --- SmallCrab Visual Polish Overrides --- */
 
 /* 1. Immersive Titlebar padding */
-.oneclaw-sidebar__brand {
+.smallcrab-sidebar__brand {
   height: 44px !important;
   /* Windows/Linux 默认：按钮靠左 */
   padding: 3px 12px 0 12px !important;
@@ -6898,11 +6898,11 @@ img.chat-avatar {
 }
 
 /* macOS 红绿灯约 70px，按钮紧跟其后 */
-.is-mac .oneclaw-sidebar__brand {
+.is-mac .smallcrab-sidebar__brand {
   padding-left: 90px !important;
 }
 
-.oneclaw-sidebar__collapse {
+.smallcrab-sidebar__collapse {
   -webkit-app-region: no-drag;
 }
 
@@ -6915,18 +6915,18 @@ img.chat-avatar {
   -webkit-app-region: no-drag;
 }
 
-.oneclaw-sidebar__item,
-.oneclaw-sidebar__session-item,
-.oneclaw-sidebar__session-add {
+.smallcrab-sidebar__item,
+.smallcrab-sidebar__session-item,
+.smallcrab-sidebar__session-add {
   -webkit-app-region: no-drag;
 }
 
 /* 2. Fullpage Settings */
-.oneclaw-shell--fullpage .oneclaw-sidebar {
+.smallcrab-shell--fullpage .smallcrab-sidebar {
   display: none !important;
 }
 
-.oneclaw-shell--fullpage .oneclaw-main {
+.smallcrab-shell--fullpage .smallcrab-main {
   width: 100vw !important;
 }
 

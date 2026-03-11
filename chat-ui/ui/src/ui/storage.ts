@@ -7,7 +7,7 @@ export type UiSettings = {
   token: string;
   sessionKey: string;
   lastActiveSessionKey: string;
-  oneclawView: "chat" | "settings" | "skills";
+  smallcrabView: "chat" | "settings" | "skills";
   theme: ThemeMode;
   chatFocusMode: boolean;
   chatShowThinking: boolean;
@@ -32,7 +32,7 @@ export function loadSettings(): UiSettings {
     token: "",
     sessionKey: "main",
     lastActiveSessionKey: "main",
-    oneclawView: "chat",
+    smallcrabView: "chat",
     theme: "system",
     chatFocusMode: false,
     chatShowThinking: true,
@@ -62,7 +62,12 @@ export function loadSettings(): UiSettings {
           ? parsed.lastActiveSessionKey.trim()
           : (typeof parsed.sessionKey === "string" && parsed.sessionKey.trim()) ||
             defaults.lastActiveSessionKey,
-      oneclawView: defaults.oneclawView,
+      smallcrabView:
+        (parsed.smallcrabView ?? (parsed as { oneclawView?: string }).oneclawView) === "chat" ||
+        (parsed.smallcrabView ?? (parsed as { oneclawView?: string }).oneclawView) === "settings" ||
+        (parsed.smallcrabView ?? (parsed as { oneclawView?: string }).oneclawView) === "skills"
+          ? (parsed.smallcrabView ?? (parsed as { oneclawView?: string }).oneclawView) as "chat" | "settings" | "skills"
+          : defaults.smallcrabView,
       theme:
         parsed.theme === "light" || parsed.theme === "dark" || parsed.theme === "system"
           ? parsed.theme

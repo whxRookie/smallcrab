@@ -51,15 +51,15 @@ function buildSpriteMarkup() {
     })
     .join("");
 
-  return `<svg id="oneclaw-settings-icon-sprite" aria-hidden="true" width="0" height="0" style="position:absolute; width:0; height:0; overflow:hidden"><defs>${symbols}</defs></svg>`;
+  return `<svg id="smallcrab-settings-icon-sprite" aria-hidden="true" width="0" height="0" style="position:absolute; width:0; height:0; overflow:hidden"><defs>${symbols}</defs></svg>`;
 }
 
 function buildGeneratedScript(spriteMarkup) {
   // 中文注释：设置页通过本地脚本注入 sprite，兼容 file:// 场景且不依赖运行时图标包。
   return `// 此文件由 scripts/generate-settings-icons.js 自动生成，请勿手动编辑。
-(function injectOneClawSettingsIconSprite() {
+(function injectSmallcrabSettingsIconSprite() {
   if (typeof document === "undefined" || !document.body) return;
-  if (document.getElementById("oneclaw-settings-icon-sprite")) return;
+  if (document.getElementById("smallcrab-settings-icon-sprite")) return;
 
   document.body.insertAdjacentHTML("afterbegin", ${JSON.stringify(spriteMarkup)});
 })();

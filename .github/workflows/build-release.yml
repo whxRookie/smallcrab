@@ -15,9 +15,9 @@ env:
   OPENCLAW_PACKAGE_SOURCE: "2026.3.2"
   ARTIFACT_RETENTION_DAYS: 3
   # 埋点配置
-  ONECLAW_ANALYTICS_API_KEY: ${{ secrets.ONECLAW_ANALYTICS_API_KEY }}
-  ONECLAW_ANALYTICS_CAPTURE_URL: ${{ secrets.ONECLAW_ANALYTICS_CAPTURE_URL }}
-  ONECLAW_ANALYTICS_CAPTURE_FALLBACK_URL: ${{ secrets.ONECLAW_ANALYTICS_CAPTURE_FALLBACK_URL }}
+  SMALLCRAB_ANALYTICS_API_KEY: ${{ secrets.SMALLCRAB_ANALYTICS_API_KEY }}
+  SMALLCRAB_ANALYTICS_CAPTURE_URL: ${{ secrets.SMALLCRAB_ANALYTICS_CAPTURE_URL }}
+  SMALLCRAB_ANALYTICS_CAPTURE_FALLBACK_URL: ${{ secrets.SMALLCRAB_ANALYTICS_CAPTURE_FALLBACK_URL }}
 
 jobs:
   # ── macOS arm64：签名 + 公证 ──
@@ -62,7 +62,7 @@ jobs:
       # APPLE_API_KEY 必须是 .p8 文件路径（notarytool --key 要求），不是文件内容
       - name: 构建 macOS arm64
         env:
-          ONECLAW_MAC_SIGN_AND_NOTARIZE: "true"
+          SMALLCRAB_MAC_SIGN_AND_NOTARIZE: "true"
           CSC_NAME: ${{ secrets.CSC_NAME }}
           CSC_KEYCHAIN: build.keychain
           APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
@@ -120,7 +120,7 @@ jobs:
 
       - name: 构建 macOS x64
         env:
-          ONECLAW_MAC_SIGN_AND_NOTARIZE: "true"
+          SMALLCRAB_MAC_SIGN_AND_NOTARIZE: "true"
           CSC_NAME: ${{ secrets.CSC_NAME }}
           CSC_KEYCHAIN: build.keychain
           APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
@@ -270,7 +270,7 @@ jobs:
           ALIYUN_ACCESS_KEY_SECRET: ${{ secrets.ALIYUN_ACCESS_KEY_SECRET }}
         run: |
           ossutil config -e oss-cn-beijing.aliyuncs.com -i "$ALIYUN_ACCESS_KEY_ID" -k "$ALIYUN_ACCESS_KEY_SECRET"
-          ossutil cp -r out/release/ oss://oneclaw/releases/ --force --exclude "*.yml"
+          ossutil cp -r out/release/ oss://smallcrab/releases/ --force --exclude "*.yml"
           echo "产物预上传完成（不含 latest yml）"
 
       # 创建 GitHub Release（草稿模式，手动确认后发布）

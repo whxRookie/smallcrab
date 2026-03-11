@@ -1,7 +1,7 @@
 /**
  * package-resources.js
  *
- * OneClaw Electron 应用资源打包脚本
+ * SmallCrab Electron 应用资源打包脚本
  * 负责下载 Node.js 运行时、安装 openclaw 生产依赖、生成统一入口
  *
  * 用法: node scripts/package-resources.js [--platform darwin|win32] [--arch arm64|x64] [--locale en|cn]
@@ -13,6 +13,7 @@ const fs = require("fs");
 const path = require("path");
 const https = require("https");
 const { execSync } = require("child_process");
+const tar = require("tar");
 const {
   normalizeSemverText,
   readRemoteLatestVersion,
@@ -473,11 +474,11 @@ function readEnvRetryDelays(name, fallback) {
 }
 
 function buildAnalyticsConfig() {
-  const captureURL = readEnvText("ONECLAW_ANALYTICS_CAPTURE_URL");
-  const captureFallbackURL = readEnvText("ONECLAW_ANALYTICS_CAPTURE_FALLBACK_URL") || captureURL;
-  const apiKey = readEnvText("ONECLAW_ANALYTICS_API_KEY");
-  const requestTimeoutMs = readEnvPositiveInt("ONECLAW_ANALYTICS_REQUEST_TIMEOUT_MS", 8000);
-  const retryDelaysMs = readEnvRetryDelays("ONECLAW_ANALYTICS_RETRY_DELAYS_MS", [0, 500, 1500]);
+  const captureURL = readEnvText("SMALLCRAB_ANALYTICS_CAPTURE_URL");
+  const captureFallbackURL = readEnvText("SMALLCRAB_ANALYTICS_CAPTURE_FALLBACK_URL") || captureURL;
+  const apiKey = readEnvText("SMALLCRAB_ANALYTICS_API_KEY");
+  const requestTimeoutMs = readEnvPositiveInt("SMALLCRAB_ANALYTICS_REQUEST_TIMEOUT_MS", 8000);
+  const retryDelaysMs = readEnvRetryDelays("SMALLCRAB_ANALYTICS_RETRY_DELAYS_MS", [0, 500, 1500]);
   const enabled = captureURL.length > 0 && apiKey.length > 0;
 
   if (!enabled) {
@@ -544,9 +545,9 @@ function getPackageSource() {
 // 确定 QQ Bot 插件安装来源：查询 npm latest stable
 function getQqbotPackageSource() {
   // 显式覆盖（调试 / 私有 tgz / 本地 file: 逃生舱）
-  const explicitSource = readEnvText("ONECLAW_QQBOT_PACKAGE_SOURCE");
+  const explicitSource = readEnvText("SMALLCRAB_QQBOT_PACKAGE_SOURCE");
   if (explicitSource) {
-    log(`使用 ONECLAW_QQBOT_PACKAGE_SOURCE 指定来源: ${explicitSource}`);
+    log(`使用 SMALLCRAB_QQBOT_PACKAGE_SOURCE 指定来源: ${explicitSource}`);
     return {
       source: explicitSource,
       stampSource: `explicit:${QQBOT_PACKAGE_NAME}@${explicitSource}`,
@@ -562,7 +563,7 @@ function getQqbotPackageSource() {
   });
 
   if (!latestVersion) {
-    die(`无法从 npm 获取 ${QQBOT_PACKAGE_NAME} 最新版本（检查网络或设置 ONECLAW_QQBOT_PACKAGE_SOURCE 手动指定）`);
+    die(`无法从 npm 获取 ${QQBOT_PACKAGE_NAME} 最新版本（检查网络或设置 SMALLCRAB_QQBOT_PACKAGE_SOURCE 手动指定）`);
   }
 
   log(`使用 ${QQBOT_PACKAGE_NAME}@${latestVersion}（来源: npm latest）`);
@@ -575,9 +576,9 @@ function getQqbotPackageSource() {
 // 确定钉钉连接器安装来源：查询 npm latest stable
 function getDingtalkConnectorPackageSource() {
   // 显式覆盖（调试 / 私有 tgz / 本地 file: 逃生舱）
-  const explicitSource = readEnvText("ONECLAW_DINGTALK_CONNECTOR_PACKAGE_SOURCE");
+  const explicitSource = readEnvText("SMALLCRAB_DINGTALK_CONNECTOR_PACKAGE_SOURCE");
   if (explicitSource) {
-    log(`使用 ONECLAW_DINGTALK_CONNECTOR_PACKAGE_SOURCE 指定来源: ${explicitSource}`);
+    log(`使用 SMALLCRAB_DINGTALK_CONNECTOR_PACKAGE_SOURCE 指定来源: ${explicitSource}`);
     return {
       source: explicitSource,
       stampSource: `explicit:${DINGTALK_CONNECTOR_PACKAGE_NAME}@${explicitSource}`,
@@ -593,7 +594,7 @@ function getDingtalkConnectorPackageSource() {
   });
 
   if (!latestVersion) {
-    die(`无法从 npm 获取 ${DINGTALK_CONNECTOR_PACKAGE_NAME} 最新版本（检查网络或设置 ONECLAW_DINGTALK_CONNECTOR_PACKAGE_SOURCE 手动指定）`);
+    die(`无法从 npm 获取 ${DINGTALK_CONNECTOR_PACKAGE_NAME} 最新版本（检查网络或设置 SMALLCRAB_DINGTALK_CONNECTOR_PACKAGE_SOURCE 手动指定）`);
   }
 
   log(`使用 ${DINGTALK_CONNECTOR_PACKAGE_NAME}@${latestVersion}（来源: npm latest）`);
@@ -606,9 +607,9 @@ function getDingtalkConnectorPackageSource() {
 // 确定企业微信插件安装来源：查询 npm latest stable
 function getWecomPluginPackageSource() {
   // 显式覆盖（调试 / 私有 tgz / 本地 file: 逃生舱）
-  const explicitSource = readEnvText("ONECLAW_WECOM_PLUGIN_PACKAGE_SOURCE");
+  const explicitSource = readEnvText("SMALLCRAB_WECOM_PLUGIN_PACKAGE_SOURCE");
   if (explicitSource) {
-    log(`使用 ONECLAW_WECOM_PLUGIN_PACKAGE_SOURCE 指定来源: ${explicitSource}`);
+    log(`使用 SMALLCRAB_WECOM_PLUGIN_PACKAGE_SOURCE 指定来源: ${explicitSource}`);
     return {
       source: explicitSource,
       stampSource: `explicit:${WECOM_PLUGIN_PACKAGE_NAME}@${explicitSource}`,
@@ -624,7 +625,7 @@ function getWecomPluginPackageSource() {
   });
 
   if (!latestVersion) {
-    die(`无法从 npm 获取 ${WECOM_PLUGIN_PACKAGE_NAME} 最新版本（检查网络或设置 ONECLAW_WECOM_PLUGIN_PACKAGE_SOURCE 手动指定）`);
+    die(`无法从 npm 获取 ${WECOM_PLUGIN_PACKAGE_NAME} 最新版本（检查网络或设置 SMALLCRAB_WECOM_PLUGIN_PACKAGE_SOURCE 手动指定）`);
   }
 
   log(`使用 ${WECOM_PLUGIN_PACKAGE_NAME}@${latestVersion}（来源: npm latest）`);
@@ -706,16 +707,16 @@ function pruneDarwinUniversalNativePackages(nmDir, platform) {
   }
 }
 
-// 是否保留 node-llama-cpp（默认移除；设置 ONECLAW_KEEP_LLAMA=true/1 可保留）
+// 是否保留 node-llama-cpp（默认移除；设置 SMALLCRAB_KEEP_LLAMA=true/1 可保留）
 function shouldKeepLlamaPackages() {
-  const raw = readEnvText("ONECLAW_KEEP_LLAMA").toLowerCase();
+  const raw = readEnvText("SMALLCRAB_KEEP_LLAMA").toLowerCase();
   return raw === "1" || raw === "true" || raw === "yes";
 }
 
 // 定点裁剪 llama 相关依赖，避免 --omit=optional 误伤其它可选功能
 function pruneLlamaPackages(nmDir) {
   if (shouldKeepLlamaPackages()) {
-    log("已保留 llama 依赖（ONECLAW_KEEP_LLAMA 已启用）");
+    log("已保留 llama 依赖（SMALLCRAB_KEEP_LLAMA 已启用）");
     return;
   }
 
@@ -1017,9 +1018,9 @@ function hasGatewayRespawnWindowsHide(source) {
 const BUNDLED_PLUGINS = [
   {
     id: "kimi-claw",
-    localEnv: "ONECLAW_KIMI_CLAW_TGZ_PATH",
-    urlEnv: "ONECLAW_KIMI_CLAW_TGZ_URL",
-    refreshEnv: "ONECLAW_KIMI_CLAW_REFRESH",
+    localEnv: "SMALLCRAB_KIMI_CLAW_TGZ_PATH",
+    urlEnv: "SMALLCRAB_KIMI_CLAW_TGZ_URL",
+    refreshEnv: "SMALLCRAB_KIMI_CLAW_REFRESH",
     defaultURL: KIMI_CLAW_DEFAULT_TGZ_URL,
     cacheFile: KIMI_CLAW_CACHE_FILE,
     // 校验解压产物必须包含的文件
@@ -1027,9 +1028,9 @@ const BUNDLED_PLUGINS = [
   },
   {
     id: "kimi-search",
-    localEnv: "ONECLAW_KIMI_SEARCH_TGZ_PATH",
-    urlEnv: "ONECLAW_KIMI_SEARCH_TGZ_URL",
-    refreshEnv: "ONECLAW_KIMI_SEARCH_REFRESH",
+    localEnv: "SMALLCRAB_KIMI_SEARCH_TGZ_PATH",
+    urlEnv: "SMALLCRAB_KIMI_SEARCH_TGZ_URL",
+    refreshEnv: "SMALLCRAB_KIMI_SEARCH_REFRESH",
     defaultURL: KIMI_SEARCH_DEFAULT_TGZ_URL,
     cacheFile: KIMI_SEARCH_CACHE_FILE,
     requiredFiles: ["package.json", "openclaw.plugin.json"],
@@ -1054,7 +1055,7 @@ const BUNDLED_PLUGINS = [
   },
 ];
 
-// openclaw/skills 只保留 OneClaw 产品需要的内置技能，上游新增 skill 不会自动打入。
+// openclaw/skills 只保留 SmallCrab 产品需要的内置技能，上游新增 skill 不会自动打入。
 const OPENCLAW_SKILLS_ALLOWLIST = new Set([
   "canvas",
   "clawhub",
@@ -1080,7 +1081,7 @@ const OPENCLAW_SKILLS_DARWIN_ONLY = new Set([
   "peekaboo",
 ]);
 
-// openclaw/extensions 只保留 OneClaw 当前产品面和运行时基础插件。
+// openclaw/extensions 只保留 SmallCrab 当前产品面和运行时基础插件。
 const OPENCLAW_EXTENSION_ALLOWLIST = new Set([
   "shared",
   "memory-core",
@@ -1203,7 +1204,7 @@ async function bundleNpmPackagePlugin(plugin, gatewayDir, targetId, opts) {
   const sourceInfo = plugin.getSource();
 
   // 增量检测：版本戳匹配则跳过
-  const stampPath = path.join(pluginDir, `.oneclaw-${plugin.id}-stamp.json`);
+  const stampPath = path.join(pluginDir, `.smallcrab-${plugin.id}-stamp.json`);
   if (fs.existsSync(stampPath) && fs.existsSync(pluginDir)) {
     try {
       const stamp = JSON.parse(fs.readFileSync(stampPath, "utf-8"));
@@ -1300,7 +1301,7 @@ async function bundleNpmPackagePlugin(plugin, gatewayDir, targetId, opts) {
 
   // 写入版本戳
   fs.writeFileSync(
-    path.join(pluginDir, `.oneclaw-${plugin.id}-stamp.json`),
+    path.join(pluginDir, `.smallcrab-${plugin.id}-stamp.json`),
     JSON.stringify({ source: sourceInfo.stampSource, bundledAt: new Date().toISOString() }, null, 2)
   );
   log(`已注入 ${plugin.id} 插件到 ${path.relative(ROOT, pluginDir)}`);
@@ -1329,12 +1330,12 @@ async function bundlePlugin(plugin, gatewayDir, targetId, opts) {
   let extracted = false;
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
-      // Windows: --force-local 防止冒号被当作远程主机分隔符；路径转正斜杠防止 GNU tar 解析失败
-      const isWin = process.platform === "win32";
-      const forceLocal = isWin ? " --force-local" : "";
-      const archivePath = isWin ? source.archivePath.replace(/\\/g, "/") : source.archivePath;
-      const extractDir = isWin ? tmpDir.replace(/\\/g, "/") : tmpDir;
-      execSync(`tar${forceLocal} -xzf "${archivePath}" -C "${extractDir}"`, { stdio: "inherit" });
+      // Windows: 系统 tar 不支持 --force-local，改用 Node.js tar 包解压
+      if (process.platform === "win32") {
+        await tar.extract({ file: source.archivePath, cwd: tmpDir });
+      } else {
+        execSync(`tar -xzf "${source.archivePath}" -C "${tmpDir}"`, { stdio: "inherit" });
+      }
       extracted = true;
       break;
     } catch (err) {
@@ -1371,7 +1372,7 @@ async function bundlePlugin(plugin, gatewayDir, targetId, opts) {
 
   const stamp = { source: source.sourceLabel, bundledAt: new Date().toISOString() };
   fs.writeFileSync(
-    path.join(pluginDir, `.oneclaw-${plugin.id}-stamp.json`),
+    path.join(pluginDir, `.smallcrab-${plugin.id}-stamp.json`),
     JSON.stringify(stamp, null, 2)
   );
   log(`已注入 ${plugin.id} 插件到 ${path.relative(ROOT, pluginDir)}`);
@@ -1513,7 +1514,7 @@ function pruneNodeModules(nmDir, platform) {
     walkDocs(openclawDocsDir);
   }
 
-  // openclaw/extensions 不再整目录豁免，只保留 OneClaw 需要的插件。
+  // openclaw/extensions 不再整目录豁免，只保留 SmallCrab 需要的插件。
   function pruneOpenclawExtensions() {
     if (!fs.existsSync(openclawExtensionsDir)) return;
 

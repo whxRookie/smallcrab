@@ -1,8 +1,8 @@
-# OneClaw — Electron Shell for openclaw
+# SmallCrab — Electron Shell for openclaw
 
 ## What This Project Is
 
-OneClaw is a cross-platform desktop app that wraps the [openclaw](https://github.com/anthropics/claude-code) gateway into a standalone installable package. It ships a bundled Node.js 22 runtime and the openclaw npm package, so users need zero dev tooling — just install and run.
+SmallCrab is a cross-platform desktop app that wraps the [openclaw](https://github.com/anthropics/claude-code) gateway into a standalone installable package. It ships a bundled Node.js 22 runtime and the openclaw npm package, so users need zero dev tooling — just install and run.
 
 **Three-process architecture:**
 
@@ -22,14 +22,14 @@ The main process spawns a gateway subprocess, waits for its health check, then o
 | Language | TypeScript → CommonJS (no ESM) |
 | Chat UI | Lit 3 + Vite (file:// loaded SPA) |
 | Packager | electron-builder 26.7.0 |
-| Updater | electron-updater (generic provider, CDN at `oneclaw.cn`) |
+| Updater | electron-updater (generic provider, CDN at `smallcrab.cn`) |
 | Targets | macOS DMG + ZIP (arm64/x64), Windows NSIS (x64/arm64) |
 | Version scheme | Calendar-based: `2026.2.26` (auto-fetched from openclaw npm at build time) |
 
 ## Repository Layout
 
 ```
-oneclaw/
+smallcrab/
 ├── src/                    # 25 TypeScript modules (6571 LOC) + 6 test files
 │   ├── main.ts             # App entry, lifecycle, IPC, Dock toggle, config recovery
 │   ├── constants.ts        # Path resolution (dev vs packaged), health check params
@@ -44,7 +44,7 @@ oneclaw/
 │   ├── setup-manager.ts    # Setup wizard window lifecycle
 │   ├── setup-ipc.ts        # Setup validation + config write + CLI install
 │   ├── setup-completion.ts # Setup wizard completion detection
-│   ├── oneclaw-config.ts   # OneClaw ownership config (deviceId, setupCompletedAt, migration)
+│   ├── smallcrab-config.ts   # SmallCrab ownership config (deviceId, setupCompletedAt, migration)
 │   ├── settings-ipc.ts     # Settings CRUD, backup/restore, Kimi, CLI, advanced
 │   ├── config-backup.ts    # Rolling backups + last-known-good snapshot + restore
 │   ├── share-copy.ts       # Remote share copy content (CDN fetch + local fallback)
@@ -133,7 +133,7 @@ Startup sequence:
 3. Resolve entry: try `openclaw.mjs` first, fall back to `gateway-entry.mjs` (legacy)
 4. Resolve port: env `OPENCLAW_GATEWAY_PORT` > config `gateway.port` > default `18789`
 5. Spawn: `<node> <entry.js> gateway run --port <resolved> --bind loopback`
-6. Disable gateway's own npm update check (`update.checkOnStart = false`) — OneClaw is packaged as a whole unit, users can't independently update the gateway
+6. Disable gateway's own npm update check (`update.checkOnStart = false`) — SmallCrab is packaged as a whole unit, users can't independently update the gateway
 7. Poll `GET http://127.0.0.1:<port>/` every 500ms, 90s timeout
 8. Verify child PID is still alive (avoid port collision false positives)
 
@@ -204,9 +204,9 @@ Non-destructive config safety net:
 
 ### Share Copy (`share-copy.ts`)
 
-Remote marketing content distribution for the "Share OneClaw" feature in Settings:
+Remote marketing content distribution for the "Share SmallCrab" feature in Settings:
 
-- Fetches from CDN (`oneclaw.cn/config/share-copy-content.json`) with 5-minute cache
+- Fetches from CDN (`smallcrab.cn/config/share-copy-content.json`) with 5-minute cache
 - Falls back to bundled `settings/share-copy-content.json`, then hardcoded defaults
 - Bilingual (zh/en) with automatic field normalization
 
@@ -221,8 +221,8 @@ Kimi robot plugin and search configuration management:
 
 Cross-platform `openclaw` command-line wrapper management:
 
-- **POSIX**: Wrapper script at `~/.openclaw/bin/openclaw` + PATH injection into `.zprofile`/`.bash_profile` via `# >>> oneclaw-cli >>>` markers
-- **Windows**: Wrapper `.cmd` at `%LOCALAPPDATA%\OneClaw\bin\` + PowerShell user PATH modification
+- **POSIX**: Wrapper script at `~/.openclaw/bin/openclaw` + PATH injection into `.zprofile`/`.bash_profile` via `# >>> smallcrab-cli >>>` markers
+- **Windows**: Wrapper `.cmd` at `%LOCALAPPDATA%\SmallCrab\bin\` + PowerShell user PATH modification
 - Idempotent install/uninstall with marker-based detection
 - Auto-install during Setup completion (optional, enabled by default); manual toggle in Settings > Advanced
 
@@ -285,7 +285,7 @@ openclaw is installed directly from npm (no local upstream directory needed). No
 
 electron-builder strips `node_modules` during packaging. The afterPack hook injects the pre-built gateway resources from `resources/targets/<target>/` into the final app bundle **after** stripping, bypassing the strip logic entirely.
 
-Target ID resolution: env `ONECLAW_TARGET` > `${electronPlatformName}-${arch}`.
+Target ID resolution: env `SMALLCRAB_TARGET` > `${electronPlatformName}-${arch}`.
 
 ### Preload Security (`preload.ts`)
 
@@ -312,7 +312,7 @@ Electron 40 defaults to sandbox mode. 42 IPC methods + 4 event listeners are exp
 ```
 ~/.openclaw/
   ├── openclaw.json                    # User config (provider, model, auth token, channels)
-  ├── oneclaw.config.json              # OneClaw ownership marker (deviceId, setupCompletedAt)
+  ├── smallcrab.config.json              # SmallCrab ownership marker (deviceId, setupCompletedAt)
   ├── openclaw.last-known-good.json    # Last successful gateway startup config snapshot
   ├── .device-id                       # Analytics device ID (UUID)
   ├── app.log                          # Application log (5MB truncate)
@@ -352,7 +352,7 @@ For comprehensive design guidelines, please refer to:
 
 5. **Tray app behavior.** Closing the window hides it; the app stays in the tray. `Cmd+Q` (or Quit from tray menu) actually quits. macOS Dock icon hides automatically when no windows are visible.
 
-6. **macOS signing.** By default uses ad-hoc identity (`-`). Set `ONECLAW_MAC_SIGN_AND_NOTARIZE=true` + `CSC_NAME`, `APPLE_API_KEY`, `APPLE_API_KEY_ID`, `APPLE_API_ISSUER` in `.env` for real signing.
+6. **macOS signing.** By default uses ad-hoc identity (`-`). Set `SMALLCRAB_MAC_SIGN_AND_NOTARIZE=true` + `CSC_NAME`, `APPLE_API_KEY`, `APPLE_API_KEY_ID`, `APPLE_API_ISSUER` in `.env` for real signing.
 
 7. **Version is calendar-based** (`2026.2.26`). Don't manually edit `package.json` version.
 
@@ -366,7 +366,7 @@ For comprehensive design guidelines, please refer to:
 
 12. **Gateway entry fallback.** `resolveGatewayEntry()` tries `openclaw.mjs` first (new packages), then falls back to `gateway-entry.mjs` (legacy). Both paths must be considered during packaging verification.
 
-13. **CLI wrapper uses RC block markers.** Install/uninstall is idempotent via `# >>> oneclaw-cli >>>` / `# <<< oneclaw-cli <<<` markers in shell profiles. Always check for marker presence before modifying.
+13. **CLI wrapper uses RC block markers.** Install/uninstall is idempotent via `# >>> smallcrab-cli >>>` / `# <<< smallcrab-cli <<<` markers in shell profiles. Always check for marker presence before modifying.
 
 14. **Kimi Search API key is a sidecar file**, not in `openclaw.json`. Stored at `~/.openclaw/credentials/kimi-search-api-key`. Auto-reuses kimi-code provider key if no dedicated key exists.
 
@@ -374,9 +374,9 @@ For comprehensive design guidelines, please refer to:
 
 16. **Gateway port is configurable.** Resolution order: env `OPENCLAW_GATEWAY_PORT` > config `gateway.port` in `openclaw.json` > default `18789`. Don't hardcode port numbers — use `resolveGatewayPort()` from `constants.ts`.
 
-17. **Gateway npm update check is disabled.** OneClaw writes `update.checkOnStart = false` to the gateway config at startup. The gateway cannot self-update inside a packaged Electron app.
+17. **Gateway npm update check is disabled.** SmallCrab writes `update.checkOnStart = false` to the gateway config at startup. The gateway cannot self-update inside a packaged Electron app.
 
-18. **`oneclaw.config.json` is the ownership marker.** OneClaw uses this file to detect config ownership at startup. Detection flow: `oneclaw.config.json` exists → normal startup; `.device-id` exists → legacy migration; `openclaw.json` exists without marker → external OpenClaw takeover; nothing → fresh Setup. Do not delete this file manually.
+18. **`smallcrab.config.json` is the ownership marker.** SmallCrab uses this file to detect config ownership at startup. Detection flow: `smallcrab.config.json` exists → normal startup; `.device-id` exists → legacy migration; `openclaw.json` exists without marker → external OpenClaw takeover; nothing → fresh Setup. Do not delete this file manually.
 
 ## Architecture Diagram
 

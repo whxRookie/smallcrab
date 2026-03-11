@@ -1,17 +1,17 @@
 // ============================================
-// OneClaw Settings — 双栏设置交互逻辑
+// SmallCrab Settings — 双栏设置交互逻辑
 // ============================================
 
 (function () {
   "use strict";
 
-  // iframe 嵌入主窗口时，优先复用父窗口暴露的 oneclaw bridge
+  // iframe 嵌入主窗口时，优先复用父窗口暴露的 smallcrab bridge
   try {
-    if (!window.oneclaw && window.parent && window.parent !== window && window.parent.oneclaw) {
-      window.oneclaw = window.parent.oneclaw;
+    if (!window.smallcrab && window.parent && window.parent !== window && window.parent.smallcrab) {
+      window.smallcrab = window.parent.smallcrab;
     }
   } catch {
-    // 跨域场景忽略，继续走本窗口 oneclaw
+    // 跨域场景忽略，继续走本窗口 smallcrab
   }
 
   // ── Provider 预设（与 setup.js 对齐） ──
@@ -19,7 +19,7 @@
   const PROVIDERS = {
     anthropic: {
       placeholder: "sk-ant-...",
-      platformUrl: "https://console.anthropic.com?utm_source=oneclaw",
+      platformUrl: "https://console.anthropic.com?utm_source=smallcrab",
       models: [
         "claude-sonnet-4-6",
         "claude-opus-4-6",
@@ -35,12 +35,12 @@
     },
     openai: {
       placeholder: "sk-...",
-      platformUrl: "https://platform.openai.com?utm_source=oneclaw",
+      platformUrl: "https://platform.openai.com?utm_source=smallcrab",
       models: ["gpt-5.4", "gpt-5.2", "gpt-5.2-codex"],
     },
     google: {
       placeholder: "AI...",
-      platformUrl: "https://aistudio.google.com?utm_source=oneclaw",
+      platformUrl: "https://aistudio.google.com?utm_source=smallcrab",
       models: ["gemini-3.1-pro-preview", "gemini-3.1-flash-lite-preview", "gemini-3-flash-preview"],
     },
     custom: {
@@ -50,9 +50,9 @@
   };
 
   const SUB_PLATFORM_URLS = {
-    "moonshot-cn": "https://platform.moonshot.cn?utm_source=oneclaw",
-    "moonshot-ai": "https://platform.moonshot.ai?utm_source=oneclaw",
-    "kimi-code": "https://kimi.com/code?utm_source=oneclaw",
+    "moonshot-cn": "https://platform.moonshot.cn?utm_source=smallcrab",
+    "moonshot-ai": "https://platform.moonshot.ai?utm_source=smallcrab",
+    "kimi-code": "https://kimi.com/code?utm_source=smallcrab",
   };
 
   const KIMI_CODE_MODELS = ["k2p5"];
@@ -206,7 +206,7 @@
       "feishu.approvedRemoved": "Authorization removed.",
       "feishu.kindUser": "User",
       "feishu.kindGroup": "Group",
-      "wecom.desc": "Connect WeCom so users can talk to OneClaw directly in WeCom.",
+      "wecom.desc": "Connect WeCom so users can talk to SmallCrab directly in WeCom.",
       "wecom.enabled": "Enable",
       "wecom.botId": "Bot ID",
       "wecom.secret": "Secret",
@@ -219,23 +219,23 @@
       "wecom.groupPolicyDisabled": "Ignore all group messages.",
       "wecom.groupAllowFrom": "Group Allowlist",
       "wecom.groupAllowFromHint": "One group ID per line. This only applies when group access mode is allowlist.",
-      "wecom.dmHint": "Pairing is recommended for direct messages. When set to open, OneClaw will automatically write allowFrom=[\"*\"].",
+      "wecom.dmHint": "Pairing is recommended for direct messages. When set to open, SmallCrab will automatically write allowFrom=[\"*\"].",
       "wecom.docs": "Plugin README →",
       "wecom.getKey": "Open WeCom Admin →",
       "wecom.save": "Save",
       "wecom.saving": "Saving…",
-      "dingtalk.desc": "Connect DingTalk so users can talk to OneClaw directly in DingTalk.",
+      "dingtalk.desc": "Connect DingTalk so users can talk to SmallCrab directly in DingTalk.",
       "dingtalk.enabled": "Enable",
       "dingtalk.clientId": "Client ID / AppKey",
       "dingtalk.clientSecret": "Client Secret / AppSecret",
       "dingtalk.sessionTimeout": "Session Timeout (ms)",
       "dingtalk.sessionTimeoutHint": "Default is 1800000 ms (30 minutes).",
-      "dingtalk.gatewayHint": "OneClaw will auto-use the current gateway token and enable the required chatCompletions HTTP endpoint.",
+      "dingtalk.gatewayHint": "SmallCrab will auto-use the current gateway token and enable the required chatCompletions HTTP endpoint.",
       "dingtalk.docs": "Setup Guide →",
       "dingtalk.getKey": "Open DingTalk Open Platform →",
       "dingtalk.save": "Save",
       "dingtalk.saving": "Saving…",
-      "qq.desc": "Connect QQ Bot so users can talk to OneClaw directly in QQ.",
+      "qq.desc": "Connect QQ Bot so users can talk to SmallCrab directly in QQ.",
       "qq.enabled": "Enable",
       "qq.appId": "QQ Bot App ID",
       "qq.clientSecret": "Client Secret",
@@ -253,14 +253,14 @@
       "error.noAppSecret": "Please enter the App Secret.",
       "error.noWecomBotId": "Please enter the WeCom Bot ID.",
       "error.noWecomSecret": "Please enter the WeCom Secret.",
-      "error.wecomNotBundled": "WeCom plugin is missing. Please reinstall OneClaw.",
+      "error.wecomNotBundled": "WeCom plugin is missing. Please reinstall SmallCrab.",
       "error.noDingtalkClientId": "Please enter the DingTalk Client ID / AppKey.",
       "error.noDingtalkClientSecret": "Please enter the DingTalk Client Secret / AppSecret.",
       "error.invalidDingtalkSessionTimeout": "Please enter a valid session timeout in milliseconds.",
-      "error.dingtalkNotBundled": "DingTalk connector is missing. Please reinstall OneClaw.",
+      "error.dingtalkNotBundled": "DingTalk connector is missing. Please reinstall SmallCrab.",
       "error.noQqAppId": "Please enter the QQ Bot App ID.",
       "error.noQqClientSecret": "Please enter the QQ Bot Client Secret.",
-      "error.qqNotBundled": "QQ Bot component is missing. Please reinstall OneClaw.",
+      "error.qqNotBundled": "QQ Bot component is missing. Please reinstall SmallCrab.",
       "error.noKey": "Please enter your API key.",
       "error.noBaseUrl": "Please enter the Base URL.",
       "error.noModelId": "Please enter the Model ID.",
@@ -271,7 +271,7 @@
       "nav.appearance": "Appearance",
       "nav.backup": "Backup & Restore",
       "kimi.title": "KimiClaw",
-      "kimi.desc": "Control OneClaw remotely via Kimi",
+      "kimi.desc": "Control SmallCrab remotely via Kimi",
       "kimi.enabled": "Enable",
       "kimi.getGuide": "Go to kimi.com/bot →",
       "kimi.guideText": "Click 'Associate existing OpenClaw' → copy command → paste below",
@@ -313,7 +313,7 @@
       "advanced.cliUninstallDone": "CLI command uninstalled.",
       "advanced.cliUnavailable": "CLI action is not available in this app version.",
       "advanced.cliOpFailed": "CLI operation failed.",
-      "advanced.cliUninstallConfirm": "Uninstall the OneClaw terminal command now?",
+      "advanced.cliUninstallConfirm": "Uninstall the SmallCrab terminal command now?",
       "advanced.clawHubRegistry": "ClawHub Registry",
       "advanced.clawHubRegistryPlaceholder": "https://clawhub.ai",
       "advanced.save": "Save",
@@ -361,7 +361,7 @@
       "nav.about": "Software Update",
       "about.title": "Software Update",
       "about.versionInfo": "Version Information",
-      "about.oneClawVersion": "OneClaw Version",
+      "about.smallcrabVersion": "SmallCrab Version",
       "about.openClawVersion": "OpenClaw Version",
       "about.updateTitle": "Software Update",
       "about.checkUpdate": "Check for Updates",
@@ -379,7 +379,7 @@
       "nav.chat": "聊天集成",
       "nav.feishu": "飞书集成",
       "chat.title": "聊天集成",
-      "chat.desc": "连接飞书、企业微信、钉钉、Kimi 或 QQ，让用户直接在聊天软件里和 OneClaw 对话。",
+      "chat.desc": "连接飞书、企业微信、钉钉、Kimi 或 QQ，让用户直接在聊天软件里和 SmallCrab 对话。",
       "chat.platformFeishu": "飞书",
       "chat.platformFeishuMeta": "Lark / 飞书机器人",
       "chat.platformWecom": "企业微信",
@@ -466,7 +466,7 @@
       "feishu.approvedRemoved": "已移除授权。",
       "feishu.kindUser": "用户",
       "feishu.kindGroup": "群聊",
-      "wecom.desc": "连接企业微信机器人，让用户直接在企业微信里和 OneClaw 对话。",
+      "wecom.desc": "连接企业微信机器人，让用户直接在企业微信里和 SmallCrab 对话。",
       "wecom.enabled": "启用状态",
       "wecom.botId": "Bot ID",
       "wecom.secret": "Secret",
@@ -479,23 +479,23 @@
       "wecom.groupPolicyDisabled": "不接收群消息",
       "wecom.groupAllowFrom": "群聊白名单",
       "wecom.groupAllowFromHint": "每行一个群 ID。仅在“仅白名单群可访问”模式下生效。",
-      "wecom.dmHint": "私聊建议优先使用“先配对再访问”；切到“所有人可直接访问”时，OneClaw 会自动写入 allowFrom=[\"*\"]。",
+      "wecom.dmHint": "私聊建议优先使用“先配对再访问”；切到“所有人可直接访问”时，SmallCrab 会自动写入 allowFrom=[\"*\"]。",
       "wecom.docs": "插件说明 →",
       "wecom.getKey": "打开企业微信后台 →",
       "wecom.save": "保存",
       "wecom.saving": "保存中…",
-      "dingtalk.desc": "连接钉钉，让用户直接在钉钉里和 OneClaw 对话。",
+      "dingtalk.desc": "连接钉钉，让用户直接在钉钉里和 SmallCrab 对话。",
       "dingtalk.enabled": "启用状态",
       "dingtalk.clientId": "Client ID / AppKey",
       "dingtalk.clientSecret": "Client Secret / AppSecret",
       "dingtalk.sessionTimeout": "会话超时（毫秒）",
       "dingtalk.sessionTimeoutHint": "默认 1800000 毫秒（30 分钟）。",
-      "dingtalk.gatewayHint": "OneClaw 会自动复用当前 Gateway token，并补齐所需的 chatCompletions HTTP 端点。",
+      "dingtalk.gatewayHint": "SmallCrab 会自动复用当前 Gateway token，并补齐所需的 chatCompletions HTTP 端点。",
       "dingtalk.docs": "配置指南 →",
       "dingtalk.getKey": "打开钉钉开放平台 →",
       "dingtalk.save": "保存",
       "dingtalk.saving": "保存中…",
-      "qq.desc": "连接 QQ Bot，让用户直接在 QQ 中和 OneClaw 对话。",
+      "qq.desc": "连接 QQ Bot，让用户直接在 QQ 中和 SmallCrab 对话。",
       "qq.enabled": "启用状态",
       "qq.appId": "QQ Bot App ID",
       "qq.clientSecret": "Client Secret",
@@ -513,14 +513,14 @@
       "error.noAppSecret": "请输入应用密钥。",
       "error.noWecomBotId": "请输入企业微信 Bot ID。",
       "error.noWecomSecret": "请输入企业微信 Secret。",
-      "error.wecomNotBundled": "企业微信插件组件缺失，请重新安装 OneClaw。",
+      "error.wecomNotBundled": "企业微信插件组件缺失，请重新安装 SmallCrab。",
       "error.noDingtalkClientId": "请输入钉钉 Client ID / AppKey。",
       "error.noDingtalkClientSecret": "请输入钉钉 Client Secret / AppSecret。",
       "error.invalidDingtalkSessionTimeout": "请输入有效的会话超时毫秒值。",
-      "error.dingtalkNotBundled": "钉钉连接器组件缺失，请重新安装 OneClaw。",
+      "error.dingtalkNotBundled": "钉钉连接器组件缺失，请重新安装 SmallCrab。",
       "error.noQqAppId": "请输入 QQ Bot App ID。",
       "error.noQqClientSecret": "请输入 QQ Bot Client Secret。",
-      "error.qqNotBundled": "QQ Bot 组件缺失，请重新安装 OneClaw。",
+      "error.qqNotBundled": "QQ Bot 组件缺失，请重新安装 SmallCrab。",
       "error.noKey": "请输入 API 密钥。",
       "error.noBaseUrl": "请输入接口地址。",
       "error.noModelId": "请输入模型 ID。",
@@ -531,7 +531,7 @@
       "nav.appearance": "外观显示",
       "nav.backup": "备份恢复",
       "kimi.title": "KimiClaw",
-      "kimi.desc": "通过 Kimi 远程遥控 OneClaw",
+      "kimi.desc": "通过 Kimi 远程遥控 SmallCrab",
       "kimi.enabled": "启用状态",
       "kimi.getGuide": "前往 kimi.com/bot →",
       "kimi.guideText": '点击"关联已有 OpenClaw" → 复制命令 → 粘贴到下方输入框',
@@ -573,7 +573,7 @@
       "advanced.cliUninstallDone": "CLI 命令已卸载。",
       "advanced.cliUnavailable": "当前应用版本不支持该 CLI 操作。",
       "advanced.cliOpFailed": "CLI 操作失败。",
-      "advanced.cliUninstallConfirm": "确认要卸载 OneClaw 终端命令吗？",
+      "advanced.cliUninstallConfirm": "确认要卸载 SmallCrab 终端命令吗？",
       "advanced.clawHubRegistry": "ClawHub Registry",
       "advanced.clawHubRegistryPlaceholder": "https://clawhub.ai",
       "advanced.save": "保存",
@@ -621,7 +621,7 @@
       "nav.about": "软件更新",
       "about.title": "软件更新",
       "about.versionInfo": "版本信息",
-      "about.oneClawVersion": "OneClaw 版本",
+      "about.smallcrabVersion": "SmallCrab 版本",
       "about.openClawVersion": "OpenClaw 版本",
       "about.updateTitle": "软件更新",
       "about.checkUpdate": "检查更新",
@@ -1223,7 +1223,7 @@
 
     try {
       // 先验证
-      var verifyResult = await window.oneclaw.settingsVerifyKey(params);
+      var verifyResult = await window.smallcrab.settingsVerifyKey(params);
       if (!verifyResult.success) {
         showMsg(verifyResult.message || t("error.verifyFailed"), "error");
         setSaving(false);
@@ -1231,7 +1231,7 @@
       }
 
       // 再保存
-      var saveResult = await window.oneclaw.settingsSaveProvider(buildSavePayload(params));
+      var saveResult = await window.smallcrab.settingsSaveProvider(buildSavePayload(params));
       if (!saveResult.success) {
         showMsg(saveResult.message || "Save failed", "error");
         setSaving(false);
@@ -1243,7 +1243,7 @@
 
       // 保存成功后刷新 savedProviders 缓存
       try {
-        var refreshResult = await window.oneclaw.settingsGetConfig();
+        var refreshResult = await window.smallcrab.settingsGetConfig();
         if (refreshResult.success && refreshResult.data && refreshResult.data.savedProviders) {
           savedProviders = refreshResult.data.savedProviders;
         }
@@ -1576,8 +1576,8 @@
     if (!silent) hideCurrentAccessMsg();
     try {
       var result = getCurrentAccessPlatform() === "wecom"
-        ? await window.oneclaw.settingsListWecomPairing()
-        : await window.oneclaw.settingsListFeishuPairing();
+        ? await window.smallcrab.settingsListWecomPairing()
+        : await window.smallcrab.settingsListFeishuPairing();
       if (!result.success) {
         if (!silent) showCurrentAccessMsg(result.message || t("error.loadPairingFailed"), "error");
         chPairingRequests = [];
@@ -1607,8 +1607,8 @@
     if (!silent) hideCurrentAccessMsg();
     try {
       var result = getCurrentAccessPlatform() === "wecom"
-        ? await window.oneclaw.settingsListWecomApproved()
-        : await window.oneclaw.settingsListFeishuApproved();
+        ? await window.smallcrab.settingsListWecomApproved()
+        : await window.smallcrab.settingsListFeishuApproved();
       if (!result.success) {
         if (!silent) showCurrentAccessMsg(result.message || t("error.loadApprovedFailed"), "error");
         chApprovedEntries = [];
@@ -1674,12 +1674,12 @@
 
     try {
       var result = getCurrentAccessPlatform() === "wecom"
-        ? await window.oneclaw.settingsApproveWecomPairing({
+        ? await window.smallcrab.settingsApproveWecomPairing({
             code: trimmed,
             id: String(id || "").trim(),
             name: String(name || "").trim(),
           })
-        : await window.oneclaw.settingsApproveFeishuPairing({
+        : await window.smallcrab.settingsApproveFeishuPairing({
         code: trimmed,
         id: String(id || "").trim(),
         name: String(name || "").trim(),
@@ -1715,12 +1715,12 @@
 
     try {
       var result = getCurrentAccessPlatform() === "wecom"
-        ? await window.oneclaw.settingsRejectWecomPairing({
+        ? await window.smallcrab.settingsRejectWecomPairing({
             code: trimmed,
             id: String(id || "").trim(),
             name: String(name || "").trim(),
           })
-        : await window.oneclaw.settingsRejectFeishuPairing({
+        : await window.smallcrab.settingsRejectFeishuPairing({
         code: trimmed,
         id: String(id || "").trim(),
         name: String(name || "").trim(),
@@ -1757,11 +1757,11 @@
 
     try {
       var result = getCurrentAccessPlatform() === "wecom"
-        ? await window.oneclaw.settingsRemoveWecomApproved({
+        ? await window.smallcrab.settingsRemoveWecomApproved({
             kind: entryKind,
             id: entryId,
           })
-        : await window.oneclaw.settingsRemoveFeishuApproved({
+        : await window.smallcrab.settingsRemoveFeishuApproved({
         kind: entryKind,
         id: entryId,
       });
@@ -1900,7 +1900,7 @@
     els.chGroupDialogInput.disabled = true;
     hideChMsg();
     try {
-      var result = await window.oneclaw.settingsAddFeishuGroupAllowFrom({ id: groupId });
+      var result = await window.smallcrab.settingsAddFeishuGroupAllowFrom({ id: groupId });
       if (!result.success) {
         showChMsg(result.message || t("error.invalidGroupId"), "error");
       } else {
@@ -1930,7 +1930,7 @@
       setChSaving(true);
       hideChMsg();
       try {
-        var result = await window.oneclaw.settingsSaveChannel({ enabled: false });
+        var result = await window.smallcrab.settingsSaveChannel({ enabled: false });
         setChSaving(false);
         if (result.success) {
           showToast(t("common.saved"));
@@ -1957,7 +1957,7 @@
     hideChMsg();
 
     try {
-      var verifyResult = await window.oneclaw.settingsVerifyKey({
+      var verifyResult = await window.smallcrab.settingsVerifyKey({
         provider: "feishu",
         appId: appId,
         appSecret: appSecret,
@@ -1969,7 +1969,7 @@
         return;
       }
 
-      var saveResult = await window.oneclaw.settingsSaveChannel({
+      var saveResult = await window.smallcrab.settingsSaveChannel({
         appId: appId,
         appSecret: appSecret,
         enabled: true,
@@ -1998,7 +1998,7 @@
   // 加载已有频道配置
   async function loadChannelConfig() {
     try {
-      var result = await window.oneclaw.settingsGetChannelConfig();
+      var result = await window.smallcrab.settingsGetChannelConfig();
       if (!result.success || !result.data) return;
 
       var data = result.data;
@@ -2082,7 +2082,7 @@
       setWecomSaving(true);
       hideWecomMsg();
       try {
-        var disableResult = await window.oneclaw.settingsSaveWecomConfig({ enabled: false });
+        var disableResult = await window.smallcrab.settingsSaveWecomConfig({ enabled: false });
         setWecomSaving(false);
         if (disableResult.success) {
           showToast(t("common.saved"));
@@ -2106,7 +2106,7 @@
     hideWecomMsg();
 
     try {
-      var saveResult = await window.oneclaw.settingsSaveWecomConfig({
+      var saveResult = await window.smallcrab.settingsSaveWecomConfig({
         enabled: true,
         botId: botId,
         secret: secret,
@@ -2134,7 +2134,7 @@
   // 回填企业微信配置，并在未打包插件时给出前置提示。
   async function loadWecomConfig() {
     try {
-      var result = await window.oneclaw.settingsGetWecomConfig();
+      var result = await window.smallcrab.settingsGetWecomConfig();
       if (!result.success || !result.data) return;
 
       var data = result.data;
@@ -2207,7 +2207,7 @@
       setDingtalkSaving(true);
       hideDingtalkMsg();
       try {
-        var disableResult = await window.oneclaw.settingsSaveDingtalkConfig({ enabled: false });
+        var disableResult = await window.smallcrab.settingsSaveDingtalkConfig({ enabled: false });
         setDingtalkSaving(false);
         if (disableResult.success) {
           showToast(t("common.saved"));
@@ -2236,7 +2236,7 @@
     hideDingtalkMsg();
 
     try {
-      var verifyResult = await window.oneclaw.settingsVerifyKey({
+      var verifyResult = await window.smallcrab.settingsVerifyKey({
         provider: "dingtalk",
         clientId: clientId,
         clientSecret: clientSecret,
@@ -2248,7 +2248,7 @@
         return;
       }
 
-      var saveResult = await window.oneclaw.settingsSaveDingtalkConfig({
+      var saveResult = await window.smallcrab.settingsSaveDingtalkConfig({
         enabled: true,
         clientId: clientId,
         clientSecret: clientSecret,
@@ -2273,7 +2273,7 @@
   // 回填钉钉配置，并在未打包插件时给出前置提示。
   async function loadDingtalkConfig() {
     try {
-      var result = await window.oneclaw.settingsGetDingtalkConfig();
+      var result = await window.smallcrab.settingsGetDingtalkConfig();
       if (!result.success || !result.data) return;
 
       var data = result.data;
@@ -2328,7 +2328,7 @@
       setQqSaving(true);
       hideQqMsg();
       try {
-        var disableResult = await window.oneclaw.settingsSaveQqbotConfig({ enabled: false });
+        var disableResult = await window.smallcrab.settingsSaveQqbotConfig({ enabled: false });
         setQqSaving(false);
         if (disableResult.success) {
           showToast(t("common.saved"));
@@ -2351,7 +2351,7 @@
     hideQqMsg();
 
     try {
-      var verifyResult = await window.oneclaw.settingsVerifyKey({
+      var verifyResult = await window.smallcrab.settingsVerifyKey({
         provider: "qqbot",
         appId: appId,
         clientSecret: clientSecret,
@@ -2363,7 +2363,7 @@
         return;
       }
 
-      var saveResult = await window.oneclaw.settingsSaveQqbotConfig({
+      var saveResult = await window.smallcrab.settingsSaveQqbotConfig({
         enabled: true,
         appId: appId,
         clientSecret: clientSecret,
@@ -2388,7 +2388,7 @@
   // 回填 QQ Bot 配置，并在未打包插件时给出前置提示。
   async function loadQqbotConfig() {
     try {
-      var result = await window.oneclaw.settingsGetQqbotConfig();
+      var result = await window.smallcrab.settingsGetQqbotConfig();
       if (!result.success || !result.data) return;
 
       var data = result.data;
@@ -2414,7 +2414,7 @@
   // 加载高级配置
   async function loadAdvancedConfig() {
     try {
-      var result = await window.oneclaw.settingsGetAdvanced();
+      var result = await window.smallcrab.settingsGetAdvanced();
       if (!result.success || !result.data) {
         return;
       }
@@ -2453,17 +2453,17 @@
   // 读取主进程 CLI 状态；新版本优先使用 enabled，旧版本回退 installed。
   async function loadCliStatus() {
     if (
-      !window.oneclaw ||
-      typeof window.oneclaw.settingsGetCliStatus !== "function" ||
-      typeof window.oneclaw.settingsInstallCli !== "function" ||
-      typeof window.oneclaw.settingsUninstallCli !== "function"
+      !window.smallcrab ||
+      typeof window.smallcrab.settingsGetCliStatus !== "function" ||
+      typeof window.smallcrab.settingsInstallCli !== "function" ||
+      typeof window.smallcrab.settingsUninstallCli !== "function"
     ) {
       if (els.cliEnabled) els.cliEnabled.disabled = true;
       return;
     }
 
     try {
-      var result = await window.oneclaw.settingsGetCliStatus();
+      var result = await window.smallcrab.settingsGetCliStatus();
       if (!result || !result.success || !result.data) return;
       cliEnabled = result.data.enabled === true;
       if (result.data.enabled !== true && result.data.enabled !== false) {
@@ -2481,9 +2481,9 @@
     hideAdvMsg();
 
     if (
-      !window.oneclaw ||
-      typeof window.oneclaw.settingsInstallCli !== "function" ||
-      typeof window.oneclaw.settingsUninstallCli !== "function"
+      !window.smallcrab ||
+      typeof window.smallcrab.settingsInstallCli !== "function" ||
+      typeof window.smallcrab.settingsUninstallCli !== "function"
     ) {
       showAdvMsg(t("advanced.cliUnavailable"), "error");
       renderCliControls();
@@ -2496,8 +2496,8 @@
     renderCliControls();
     try {
       var result = wantInstall
-        ? await window.oneclaw.settingsInstallCli()
-        : await window.oneclaw.settingsUninstallCli();
+        ? await window.smallcrab.settingsInstallCli()
+        : await window.smallcrab.settingsUninstallCli();
 
       if (!result || !result.success) {
         showAdvMsg(result?.message || t("advanced.cliOpFailed"), "error");
@@ -2535,7 +2535,7 @@
     var clawHubRegistry = els.clawHubRegistry ? els.clawHubRegistry.value.trim() : "";
 
     try {
-      var result = await window.oneclaw.settingsSaveAdvanced({
+      var result = await window.smallcrab.settingsSaveAdvanced({
         browserProfile: browserProfile,
         imessageEnabled: imessageEnabled,
         launchAtLogin: launchAtLogin,
@@ -2623,7 +2623,7 @@
     }
     window.parent.postMessage(
       {
-        source: "oneclaw-settings-embed",
+        source: "smallcrab-settings-embed",
         type: "appearance-request-init",
       },
       "*",
@@ -2632,7 +2632,7 @@
 
   function handleAppearanceInitMessage(event) {
     var data = event && event.data;
-    if (!data || data.source !== "oneclaw-chat-ui" || data.type !== "appearance-init") {
+    if (!data || data.source !== "smallcrab-chat-ui" || data.type !== "appearance-init") {
       return;
     }
     var payload = data.payload || {};
@@ -2683,7 +2683,7 @@
       if (isEmbeddedSettings() && window.parent && window.parent !== window) {
         window.parent.postMessage(
           {
-            source: "oneclaw-settings-embed",
+            source: "smallcrab-settings-embed",
             type: "appearance-save",
             payload: { theme: theme, showThinking: showThinking },
           },
@@ -2754,7 +2754,7 @@
   // 加载已有 Kimi 配置
   async function loadKimiConfig() {
     try {
-      var result = await window.oneclaw.settingsGetKimiConfig();
+      var result = await window.smallcrab.settingsGetKimiConfig();
       if (!result.success || !result.data) return;
 
       var data = result.data;
@@ -2783,7 +2783,7 @@
       setKimiSaving(true);
       hideKimiMsg();
       try {
-        var result = await window.oneclaw.settingsSaveKimiConfig({ enabled: false });
+        var result = await window.smallcrab.settingsSaveKimiConfig({ enabled: false });
         setKimiSaving(false);
         if (result.success) {
           showToast(t("common.saved"));
@@ -2809,7 +2809,7 @@
     hideKimiMsg();
 
     try {
-      var result = await window.oneclaw.settingsSaveKimiConfig({ botToken: botToken, enabled: true });
+      var result = await window.smallcrab.settingsSaveKimiConfig({ botToken: botToken, enabled: true });
       if (!result.success) {
         showKimiMsg(result.message || "Save failed", "error");
         els.kimiEnabled.checked = false;
@@ -2854,7 +2854,7 @@
   // 加载 Search 配置
   async function loadSearchConfig() {
     try {
-      var result = await window.oneclaw.settingsGetKimiSearchConfig();
+      var result = await window.smallcrab.settingsGetKimiSearchConfig();
       if (!result.success || !result.data) return;
 
       var data = result.data;
@@ -2907,7 +2907,7 @@
       }
       // 自定义服务地址（空字符串表示恢复默认）
       params.serviceBaseUrl = els.searchServiceBaseUrl.value.trim();
-      var result = await window.oneclaw.settingsSaveKimiSearchConfig(params);
+      var result = await window.smallcrab.settingsSaveKimiSearchConfig(params);
       setSearchSaving(false);
       if (result.success) {
         showToast(t("common.saved"));
@@ -2956,7 +2956,7 @@
 
   async function loadCurrentConfig() {
     try {
-      var result = await window.oneclaw.settingsGetConfig();
+      var result = await window.smallcrab.settingsGetConfig();
       if (!result.success || !result.data) return;
 
       var data = result.data;
@@ -3054,10 +3054,10 @@
 
   // 加载备份与恢复数据并渲染列表。
   async function loadBackupData() {
-    if (!window.oneclaw || !window.oneclaw.settingsListConfigBackups) return;
+    if (!window.smallcrab || !window.smallcrab.settingsListConfigBackups) return;
 
     try {
-      var result = await window.oneclaw.settingsListConfigBackups();
+      var result = await window.smallcrab.settingsListConfigBackups();
       if (!result.success || !result.data) {
         showBackupMsg(result.message || "Load backup data failed", "error");
         return;
@@ -3143,15 +3143,15 @@
     hideBackupMsg();
 
     try {
-      var result = await window.oneclaw.settingsRestoreConfigBackup({ fileName: fileName });
+      var result = await window.smallcrab.settingsRestoreConfigBackup({ fileName: fileName });
       if (!result.success) {
         showBackupMsg(result.message || "Restore failed", "error");
         setBackupRestoring(false);
         return;
       }
 
-      if (window.oneclaw && window.oneclaw.restartGateway) {
-        window.oneclaw.restartGateway();
+      if (window.smallcrab && window.smallcrab.restartGateway) {
+        window.smallcrab.restartGateway();
         scheduleGatewayStateRefresh();
       }
       showToast(t("backup.restored"));
@@ -3172,15 +3172,15 @@
     hideBackupMsg();
 
     try {
-      var result = await window.oneclaw.settingsRestoreLastKnownGood();
+      var result = await window.smallcrab.settingsRestoreLastKnownGood();
       if (!result.success) {
         showBackupMsg(result.message || "Restore failed", "error");
         setBackupRestoring(false);
         return;
       }
 
-      if (window.oneclaw && window.oneclaw.restartGateway) {
-        window.oneclaw.restartGateway();
+      if (window.smallcrab && window.smallcrab.restartGateway) {
+        window.smallcrab.restartGateway();
         scheduleGatewayStateRefresh();
       }
       showToast(t("backup.restored"));
@@ -3232,12 +3232,12 @@
 
   // 查询 Gateway 当前状态并刷新按钮可用性。
   async function refreshGatewayState() {
-    if (!window.oneclaw || !window.oneclaw.getGatewayState) {
+    if (!window.smallcrab || !window.smallcrab.getGatewayState) {
       setGatewayStateUI("unknown");
       return;
     }
     try {
-      var state = await window.oneclaw.getGatewayState();
+      var state = await window.smallcrab.getGatewayState();
       setGatewayStateUI(state);
     } catch {
       setGatewayStateUI("unknown");
@@ -3253,19 +3253,19 @@
   // 按钮操作统一入口：重启/启动/停止 Gateway。
   async function handleGatewayAction(kind) {
     if (gatewayOperating || backupRestoring || backupResetting) return;
-    if (!window.oneclaw) return;
+    if (!window.smallcrab) return;
 
     gatewayOperating = true;
     setGatewayStateUI(gatewayState);
     hideBackupMsg();
 
     try {
-      if (kind === "restart" && window.oneclaw.restartGateway) {
-        window.oneclaw.restartGateway();
-      } else if (kind === "start" && window.oneclaw.startGateway) {
-        window.oneclaw.startGateway();
-      } else if (kind === "stop" && window.oneclaw.stopGateway) {
-        window.oneclaw.stopGateway();
+      if (kind === "restart" && window.smallcrab.restartGateway) {
+        window.smallcrab.restartGateway();
+      } else if (kind === "start" && window.smallcrab.startGateway) {
+        window.smallcrab.startGateway();
+      } else if (kind === "stop" && window.smallcrab.stopGateway) {
+        window.smallcrab.stopGateway();
       } else {
         throw new Error("Gateway control API unavailable");
       }
@@ -3323,13 +3323,13 @@
   async function handleResetConfig() {
     if (backupRestoring || backupResetting) return;
     if (!window.confirm(t("backup.confirmReset"))) return;
-    if (!window.oneclaw || !window.oneclaw.settingsResetConfigAndRelaunch) return;
+    if (!window.smallcrab || !window.smallcrab.settingsResetConfigAndRelaunch) return;
 
     setBackupResetting(true);
     hideBackupMsg();
 
     try {
-      var result = await window.oneclaw.settingsResetConfigAndRelaunch();
+      var result = await window.smallcrab.settingsResetConfigAndRelaunch();
       if (!result.success) {
         showBackupMsg(result.message || "Reset failed", "error");
         setBackupResetting(false);
@@ -3412,10 +3412,10 @@
     if (btnBackToChat) {
       btnBackToChat.addEventListener("click", function() {
         if (window.parent && window.parent !== window) {
-          window.parent.postMessage({ source: 'oneclaw-settings-embed', type: 'navigate-back' }, '*');
-        } else if (window.oneclaw && window.oneclaw.onNavigate) {
+          window.parent.postMessage({ source: 'smallcrab-settings-embed', type: 'navigate-back' }, '*');
+        } else if (window.smallcrab && window.smallcrab.onNavigate) {
           // Fallback
-          window.oneclaw.openWebUI?.();
+          window.smallcrab.openWebUI?.();
         }
       });
     }
@@ -3457,8 +3457,8 @@
     els.platformLink.addEventListener("click", function (e) {
       e.preventDefault();
       var url = els.platformLink.dataset.url;
-      if (url && window.oneclaw && window.oneclaw.openExternal) {
-        window.oneclaw.openExternal(url);
+      if (url && window.smallcrab && window.smallcrab.openExternal) {
+        window.smallcrab.openExternal(url);
       }
     });
 
@@ -3503,14 +3503,14 @@
     els.btnToggleChSecret.addEventListener("click", togglePasswordVisibility);
     els.chDocsLink.addEventListener("click", function (e) {
       e.preventDefault();
-      if (window.oneclaw && window.oneclaw.openExternal) {
-        window.oneclaw.openExternal("https://oneclaw.cn/docs/tutorials/feishu-bot.html");
+      if (window.smallcrab && window.smallcrab.openExternal) {
+        window.smallcrab.openExternal("https://smallcrab.cn/docs/tutorials/feishu-bot.html");
       }
     });
     els.chConsoleLink.addEventListener("click", function (e) {
       e.preventDefault();
-      if (window.oneclaw && window.oneclaw.openExternal) {
-        window.oneclaw.openExternal("https://open.feishu.cn/app");
+      if (window.smallcrab && window.smallcrab.openExternal) {
+        window.smallcrab.openExternal("https://open.feishu.cn/app");
       }
     });
     if (els.btnChAccessAddGroup) {
@@ -3613,16 +3613,16 @@
     if (els.wecomDocsLink) {
       els.wecomDocsLink.addEventListener("click", function (e) {
         e.preventDefault();
-        if (window.oneclaw && window.oneclaw.openExternal) {
-          window.oneclaw.openExternal("https://github.com/WecomTeam/wecom-openclaw-plugin");
+        if (window.smallcrab && window.smallcrab.openExternal) {
+          window.smallcrab.openExternal("https://github.com/WecomTeam/wecom-openclaw-plugin");
         }
       });
     }
     if (els.wecomConsoleLink) {
       els.wecomConsoleLink.addEventListener("click", function (e) {
         e.preventDefault();
-        if (window.oneclaw && window.oneclaw.openExternal) {
-          window.oneclaw.openExternal("https://work.weixin.qq.com/");
+        if (window.smallcrab && window.smallcrab.openExternal) {
+          window.smallcrab.openExternal("https://work.weixin.qq.com/");
         }
       });
     }
@@ -3677,16 +3677,16 @@
     if (els.dingtalkDocsLink) {
       els.dingtalkDocsLink.addEventListener("click", function (e) {
         e.preventDefault();
-        if (window.oneclaw && window.oneclaw.openExternal) {
-          window.oneclaw.openExternal("https://github.com/DingTalk-Real-AI/dingtalk-openclaw-connector");
+        if (window.smallcrab && window.smallcrab.openExternal) {
+          window.smallcrab.openExternal("https://github.com/DingTalk-Real-AI/dingtalk-openclaw-connector");
         }
       });
     }
     if (els.dingtalkConsoleLink) {
       els.dingtalkConsoleLink.addEventListener("click", function (e) {
         e.preventDefault();
-        if (window.oneclaw && window.oneclaw.openExternal) {
-          window.oneclaw.openExternal("https://open.dingtalk.com/");
+        if (window.smallcrab && window.smallcrab.openExternal) {
+          window.smallcrab.openExternal("https://open.dingtalk.com/");
         }
       });
     }
@@ -3713,8 +3713,8 @@
     if (els.qqConsoleLink) {
       els.qqConsoleLink.addEventListener("click", function (e) {
         e.preventDefault();
-        if (window.oneclaw && window.oneclaw.openExternal) {
-          window.oneclaw.openExternal("https://q.qq.com/qqbot/openclaw/");
+        if (window.smallcrab && window.smallcrab.openExternal) {
+          window.smallcrab.openExternal("https://q.qq.com/qqbot/openclaw/");
         }
       });
     }
@@ -3738,8 +3738,8 @@
     });
     els.kimiBotPageLink.addEventListener("click", function (e) {
       e.preventDefault();
-      if (window.oneclaw && window.oneclaw.openExternal) {
-        window.oneclaw.openExternal("https://www.kimi.com/bot?utm_source=oneclaw");
+      if (window.smallcrab && window.smallcrab.openExternal) {
+        window.smallcrab.openExternal("https://www.kimi.com/bot?utm_source=smallcrab");
       }
     });
 
@@ -3750,8 +3750,8 @@
     if (els.searchPlatformLink) {
       els.searchPlatformLink.addEventListener("click", function (e) {
         e.preventDefault();
-        if (window.oneclaw && window.oneclaw.openExternal) {
-          window.oneclaw.openExternal("https://kimi.com/code?utm_source=oneclaw");
+        if (window.smallcrab && window.smallcrab.openExternal) {
+          window.smallcrab.openExternal("https://kimi.com/code?utm_source=smallcrab");
         }
       });
     }
@@ -3795,15 +3795,15 @@
       els.btnResetConfig.addEventListener("click", handleResetConfig);
     }
 
-    if (window.oneclaw && window.oneclaw.onSettingsNavigate) {
-      window.oneclaw.onSettingsNavigate(function (payload) {
+    if (window.smallcrab && window.smallcrab.onSettingsNavigate) {
+      window.smallcrab.onSettingsNavigate(function (payload) {
         if (!payload || !payload.tab) return;
         switchTab(payload.tab);
         applyRecoveryNotice(payload.notice || "");
       });
     }
-    if (window.oneclaw && window.oneclaw.onPairingState) {
-      window.oneclaw.onPairingState(function (payload) {
+    if (window.smallcrab && window.smallcrab.onPairingState) {
+      window.smallcrab.onPairingState(function (payload) {
         if (!isCurrentAccessEnabled() || !isCurrentAccessPairingMode()) {
           return;
         }
@@ -3815,15 +3815,15 @@
     var aboutCheckBtn = document.getElementById("aboutCheckUpdate");
     if (aboutCheckBtn) {
       aboutCheckBtn.addEventListener("click", function () {
-        window.oneclaw.checkForUpdates();
+        window.smallcrab.checkForUpdates();
         aboutCheckBtn.textContent = t("about.checking");
         aboutCheckBtn.disabled = true;
       });
     }
 
     // 订阅更新状态推送
-    if (window.oneclaw && window.oneclaw.onUpdateState) {
-      window.oneclaw.onUpdateState(function (state) {
+    if (window.smallcrab && window.smallcrab.onUpdateState) {
+      window.smallcrab.onUpdateState(function (state) {
         renderUpdateStatus(state);
       });
     }
@@ -3834,14 +3834,14 @@
   // 加载版本信息和更新状态
   async function loadAboutInfo() {
     try {
-      var info = await window.oneclaw.settingsGetAboutInfo();
-      document.getElementById("aboutOneClawVersion").textContent = info.oneClawVersion;
+      var info = await window.smallcrab.settingsGetAboutInfo();
+      document.getElementById("aboutSmallcrabVersion").textContent = info.smallcrabVersion;
       document.getElementById("aboutOpenClawVersion").textContent = info.openClawVersion;
     } catch (e) {
       console.error("Failed to load about info:", e);
     }
     try {
-      var state = await window.oneclaw.getUpdateState();
+      var state = await window.smallcrab.getUpdateState();
       renderUpdateStatus(state);
     } catch (e) {}
   }
@@ -3863,7 +3863,7 @@
         statusEl.textContent = t("about.updateAvailable") + " " + (state.version || "");
         btnEl.textContent = t("about.installRestart");
         btnEl.disabled = false;
-        btnEl.onclick = function () { window.oneclaw.downloadAndInstallUpdate(); };
+        btnEl.onclick = function () { window.smallcrab.downloadAndInstallUpdate(); };
         break;
       case "downloading":
         statusEl.classList.remove("hidden");
@@ -3875,7 +3875,7 @@
         statusEl.textContent = "";
         btnEl.textContent = t("about.installRestart");
         btnEl.disabled = false;
-        btnEl.onclick = function () { window.oneclaw.downloadAndInstallUpdate(); };
+        btnEl.onclick = function () { window.smallcrab.downloadAndInstallUpdate(); };
         break;
       case "failed":
         statusEl.classList.remove("hidden");
